@@ -4,684 +4,372 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>St James' Swifts FC</title>
-
-<!-- Home screen / app icon -->
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Swifts">
-<meta name="theme-color" content="#0c0c0d">
-<meta name="description" content="St James' Swifts FC — fixtures, results, teams and squads for all 20 sides, from Mini Swifts to the National Conference.">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="St James' Swifts FC — fixtures, results and teams for all 20 sides, from Mini Swifts to the National Conference.">
 <meta property="og:title" content="St James' Swifts FC">
-<meta property="og:description" content="Fixtures, results, teams and squads — Mini Swifts to the National Conference.">
-<meta property="og:image" content="assets/crest_gold.png">
+<meta property="og:description" content="Fixtures, results and teams — Mini Swifts to the National Conference.">
+<meta property="og:image" content="https://st-james-swifts-fc.netlify.app/assets/crest_gold.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js");</script>
 <style>
   :root{
-    --ink:#0c0c0d;
-    --ink-2:#17171a;
-    --gold:#f6c500;
-    --gold-dim:#c9a300;
-    --green:#1f6b3b;
-    --paper:#f6f4ec;
-    --grey:#9a9a9e;
-    --line:rgba(246,244,236,0.12);
-    --radius:2px;
+    --gold:#f6c500; --green:#1f6b3b; --black:#0a0a0a; --ink:#111; --panel:#161616; --line:#282828;
+    --white:#fff; --muted:#a3a3a3; --paper:#f4f4f1; --accent:var(--gold);
+    --head:"Anton","Arial Narrow",Impact,sans-serif; --body:"Inter",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   }
-  *{box-sizing:border-box; margin:0; padding:0;}
+  *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
-  body{
-    background:var(--ink);
-    color:var(--paper);
-    font-family:'Inter',sans-serif;
-    line-height:1.5;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3,.display{
-    font-family:'Anton',sans-serif;
-    text-transform:uppercase;
-    letter-spacing:0.5px;
-    font-weight:400;
-  }
-  .mono{font-family:'Space Mono',monospace;}
+  html,body{overflow-x:clip;}
+  body{margin:0; background:var(--black); color:var(--white); font-family:var(--body); line-height:1.6; -webkit-font-smoothing:antialiased;}
+  img{max-width:100%; display:block;}
   a{color:inherit; text-decoration:none;}
-  img{display:block; max-width:100%;}
-  .wrap{max-width:1160px; margin:0 auto; padding:0 24px;}
-  .eyebrow{
-    font-family:'Space Mono',monospace;
-    font-size:12px;
-    letter-spacing:2px;
-    text-transform:uppercase;
-    color:var(--gold);
+  button{font:inherit; color:inherit;}
+  h1,h2,h3,h4{font-family:var(--head); font-weight:400; letter-spacing:.5px; line-height:1.04; text-transform:uppercase; margin:0;}
+  p{margin:0;}
+  ul{list-style:none; margin:0; padding:0;}
+  :focus-visible{outline:3px solid var(--accent); outline-offset:3px;}
+  .hl{color:var(--accent);}
+  .last .hl{display:inline-block;}
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:14px 26px; border-radius:999px; border:2px solid transparent; font-weight:800; font-size:15px; cursor:pointer; background:none; transition:transform .2s, box-shadow .2s, border-color .2s, color .2s;}
+  .btn svg{width:18px; height:18px; flex:none;}
+  .btn-gold{background:var(--gold); color:#141000; box-shadow:0 10px 30px rgba(246,197,0,.22);}
+  .btn-gold:hover{transform:translateY(-2px); box-shadow:0 16px 40px rgba(246,197,0,.36);}
+  .btn-ghost{border-color:rgba(255,255,255,.35); color:#fff;}
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold);}
+
+  /* menu */
+  .nav{position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:12px 28px; background:rgba(10,10,10,.8); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--line);}
+  .brand{display:flex; align-items:center; gap:12px; font-family:var(--head); font-size:19px; letter-spacing:.5px; text-transform:uppercase; white-space:nowrap;}
+  .brand img{width:36px; height:42px; object-fit:contain;}
+  .nav-links{display:flex; gap:26px;}
+  .nav-links a{font-weight:600; font-size:14px; color:#d6d6d6; position:relative;}
+  .nav-links a::after{content:""; position:absolute; left:0; right:0; bottom:-6px; height:2px; background:var(--gold); transform:scaleX(0); transition:transform .25s;}
+  .nav-links a:hover{color:#fff;}
+  .nav-links a:hover::after{transform:scaleX(1);}
+  .nav-right{display:flex; align-items:center; gap:6px;}
+  .nav-ic{width:40px; height:40px; display:grid; place-items:center;}
+  .nav-ic:hover{color:var(--gold);}
+  .nav-ic svg{width:23px; height:23px;}
+  .burger{display:none; width:44px; height:44px; border:0; background:none; position:relative; cursor:pointer;}
+  .burger span{position:absolute; left:10px; right:10px; height:2px; background:#fff; transition:transform .3s, top .3s;}
+  .burger span:first-child{top:17px;} .burger span:last-child{top:26px;}
+  .burger[aria-expanded="true"] span{top:21px;}
+  .burger[aria-expanded="true"] span:first-child{transform:rotate(45deg);}
+  .burger[aria-expanded="true"] span:last-child{transform:rotate(-45deg);}
+  @media (max-width:900px){
+    .nav{padding:10px 12px 10px 18px;}
+    .nav.menu-open{background:#0a0a0a; backdrop-filter:none; -webkit-backdrop-filter:none;}
+    .burger{display:block;}
+    .nav-links{position:fixed; inset:0; z-index:-1; height:100vh; height:100dvh; flex-direction:column; align-items:center; justify-content:center; gap:20px; padding-top:50px; background:#0a0a0a; opacity:0; visibility:hidden; transition:opacity .3s, visibility .3s;}
+    .nav-links.open{opacity:1; visibility:visible;}
+    .nav-links a{font-family:var(--head); font-weight:400; font-size:34px; line-height:1.2; text-transform:uppercase; color:#fff;}
   }
 
-  /* ---------- NAV ---------- */
-  header.site-nav{
-    position:sticky; top:0; z-index:50;
-    background:rgba(12,12,13,0.92);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-inner{
-    display:flex; align-items:center; justify-content:space-between;
-    padding:14px 24px; max-width:1160px; margin:0 auto;
-  }
-  .brand{display:flex; align-items:center; gap:12px;}
-  .brand img{width:40px; height:44px; object-fit:contain;}
-  .brand span{font-family:'Anton',sans-serif; font-size:18px; letter-spacing:0.5px;}
-  nav.links{display:flex; gap:28px; font-size:13px; letter-spacing:0.5px; text-transform:uppercase; font-weight:600;}
-  nav.links a{opacity:0.75; transition:opacity .15s, color .15s;}
-  nav.links a:hover{opacity:1; color:var(--gold);}
-  .nav-toggle{display:none; background:none; border:none; color:var(--paper); font-size:24px; cursor:pointer;}
+  @media (max-width:370px){.nav{gap:6px; padding-right:6px;} .nav-right{gap:0;} .nav-ic{width:36px;} .brand{font-size:16px; gap:8px;}}
 
-  @media (max-width:760px){
-    nav.links{
-      position:absolute; top:100%; left:0; right:0;
-      background:var(--ink); flex-direction:column; gap:0;
-      max-height:0; overflow-y:auto; transition:max-height .25s ease;
-      border-bottom:1px solid var(--line);
-    }
-    nav.links.open{max-height:80vh;}
-    nav.links a{padding:16px 24px; border-top:1px solid var(--line);}
-    .nav-toggle{display:block;}
-  }
-
-  /* ---------- HERO ---------- */
-  .hero{
-    position:relative;
-    overflow:hidden;
-    padding:90px 24px 60px;
-    text-align:center;
-    background:
-      linear-gradient(180deg, rgba(12,12,13,0.55) 0%, rgba(12,12,13,0.80) 55%, rgba(12,12,13,0.97) 100%),
-      radial-gradient(ellipse 900px 500px at 50% -10%, rgba(246,197,0,0.12), transparent 60%),
-      url('assets/hero-collage.jpg') center top / cover no-repeat,
-      var(--ink);
-    border-bottom:1px solid var(--line);
-  }
-  .hero::before{
-    content:"";
-    position:absolute; inset:0;
-    background:
-      repeating-linear-gradient(115deg, transparent 0 60px, rgba(246,197,0,0.03) 60px 62px);
-    pointer-events:none;
-  }
-  .hero-crest{width:auto; height:170px; object-fit:contain; margin:0 auto 26px; filter:drop-shadow(0 16px 30px rgba(0,0,0,0.85));}
-  .hero h1{
-    font-size:clamp(48px, 10vw, 108px);
-    line-height:0.92;
-    color:var(--gold);
-    text-shadow:0 6px 0 rgba(0,0,0,0.35);
-  }
-  .hero h1 small{display:block; color:var(--paper); font-size:0.34em; letter-spacing:4px; margin-bottom:10px;}
-  .hero p.tag{
-    max-width:520px; margin:22px auto 0;
-    color:#d8d8db; font-size:16px;
-    text-shadow:0 2px 8px rgba(0,0,0,0.6);
-  }
-  .hero .cta-row{display:flex; gap:14px; justify-content:center; margin-top:36px; flex-wrap:wrap;}
-  .social-row{display:flex; gap:14px; justify-content:center; margin-top:20px; flex-wrap:wrap;}
-  .social-link{
-    display:inline-flex; align-items:center; gap:8px;
-    color:var(--paper); border:1px solid var(--line);
-    padding:9px 16px; font-family:'Space Mono',monospace; font-size:12px;
-    text-transform:uppercase; letter-spacing:1px;
-    transition:border-color .15s, color .15s;
-  }
-  .social-link:hover{border-color:var(--gold); color:var(--gold);}
-  .social-link svg{flex:none;}
-  .btn{
-    display:inline-block; padding:14px 28px;
-    font-family:'Space Mono',monospace; font-size:13px; letter-spacing:1px;
-    text-transform:uppercase; border:1px solid var(--gold);
-    transition:transform .15s, background .15s, color .15s;
-  }
-  .btn-solid{background:var(--gold); color:var(--ink); font-weight:700;}
-  .btn-solid:hover{transform:translateY(-2px); background:#fff;}
-  .btn-outline{color:var(--gold);}
-  .btn-outline:hover{background:var(--gold); color:var(--ink);}
-
-  /* ---------- SCOREBOARD TICKER (signature element) ---------- */
-  .ticker-band{
-    background:var(--green);
-    border-top:1px solid rgba(0,0,0,0.3);
-    border-bottom:1px solid rgba(0,0,0,0.3);
-    overflow:hidden;
-    white-space:nowrap;
-    position:relative;
-  }
-  .ticker-band .ticker-track{
-    display:inline-flex;
-    animation:scroll-left 38s linear infinite;
-  }
-  .ticker-band:hover .ticker-track{animation-play-state:paused;}
-  @keyframes scroll-left{
-    from{transform:translateX(0);}
-    to{transform:translateX(-50%);}
-  }
-  .tick{
-    display:inline-flex; align-items:center; gap:10px;
-    font-family:'Space Mono',monospace; font-size:13px;
-    padding:12px 32px; border-right:1px solid rgba(255,255,255,0.15);
-    color:#eafcef;
-  }
-  .tick .res{color:var(--gold); font-weight:700;}
-
-  /* ---------- SECTION ROUTING ---------- */
-  main .page-section{display:none;}
-  main .page-section.active{display:block;}
-  main hr.divider{display:none;}
-  #homeBlock.hidden{display:none;}
-  .back-home{
-    display:inline-flex; align-items:center; gap:8px;
-    font-family:'Space Mono',monospace; font-size:12px; text-transform:uppercase; letter-spacing:1px;
-    color:var(--grey); margin-bottom:28px; cursor:pointer; background:none; border:none; padding:0;
-  }
-  .back-home:hover{color:var(--gold);}
-
-  /* ---------- SECTION SHELL ---------- */
-  section{padding:80px 0;}
-  section .head{margin-bottom:44px; max-width:640px;}
-  section .head h2{font-size:clamp(30px,5vw,44px); margin-top:8px;}
-  section .head p{color:var(--grey); margin-top:12px; font-size:15px;}
-  .divider{border:none; border-top:1px solid var(--line); margin:0;}
-
-  /* ---------- FIXTURES ---------- */
-  .fixture-card{
-    display:grid; grid-template-columns:1fr auto 1fr auto;
-    align-items:center; gap:18px;
-    padding:20px 22px; border:1px solid var(--line); margin-bottom:12px;
-    background:var(--ink-2);
-  }
-  .fixture-card .team{font-weight:700; font-size:15px;}
-  .fixture-card .team.us{color:var(--gold);}
-  .fixture-card .meta{font-family:'Space Mono',monospace; font-size:11px; color:var(--grey); text-transform:uppercase; letter-spacing:1px;}
-  .fixture-card .score{font-family:'Space Mono',monospace; font-weight:700; font-size:20px; text-align:center; min-width:64px;}
-  .fixture-card .score.pending{color:var(--grey); font-size:14px;}
-  .fixture-card .tag{
-    font-family:'Space Mono',monospace; font-size:10px; letter-spacing:1px;
-    padding:4px 8px; border:1px solid var(--gold); color:var(--gold); text-transform:uppercase; justify-self:end;
-  }
-  .fixture-card .tag.loss{border-color:#e2564f; color:#e2564f;}
-  .fixture-card .tag.draw{border-color:var(--grey); color:var(--grey);}
-  .fixture-card .side{display:flex; align-items:center; gap:12px; min-width:0;}
-  .badge-slot{flex:none; width:36px; display:flex; justify-content:center;}
-  .badge-img{width:34px; height:38px; object-fit:contain;}
-  .badge-generic{
-    width:34px; height:34px; border-radius:50%;
-    background:var(--ink); border:1px solid var(--line);
-    color:var(--grey); font-family:'Space Mono',monospace; font-size:12px; font-weight:700;
-    display:flex; align-items:center; justify-content:center;
-  }
-  @media (max-width:600px){
-    .fixture-card{grid-template-columns:1fr auto; grid-template-rows:auto auto; row-gap:10px;}
-    .fixture-card .tag{grid-column:2; grid-row:1;}
-  }
-  .fixture-group-head{
-    font-family:'Space Mono',monospace; font-size:12px; letter-spacing:2px; text-transform:uppercase;
-    color:var(--gold); margin:26px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--line);
-  }
-  .fixture-group-head:first-child{margin-top:0;}
-  .fixture-note{
-    margin-top:20px; font-family:'Space Mono',monospace; font-size:12px; color:var(--grey);
-    border-left:2px solid var(--gold); padding-left:12px;
+  /* top of page */
+  .hero{position:relative; min-height:calc(100vh - 66px); min-height:calc(100svh - 66px); padding:60px 28px 60px; display:flex; flex-direction:column; justify-content:center; overflow:hidden; background:#050505;}
+  .hero-photo{position:absolute; inset:0; background:url('assets/photos/1st-team-3.jpg') 50% 42%/cover no-repeat; opacity:.42; filter:saturate(.75);}
+  .hero-photo::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg,#050505 4%,rgba(5,5,5,.72) 48%,rgba(5,5,5,.15)),linear-gradient(0deg,#050505,transparent 55%);}
+  .hero-bigword{position:absolute; left:-2%; bottom:6%; white-space:nowrap; font-family:var(--head); font-size:23vw; line-height:1; color:transparent; -webkit-text-stroke:1.5px rgba(255,255,255,.07); pointer-events:none; user-select:none;}
+  .hero-in,.hero-stats{position:relative; z-index:2; width:100%; max-width:1140px; margin:0 auto;}
+  .hero-crest{height:150px; width:auto; margin-bottom:22px; filter:drop-shadow(0 14px 26px rgba(0,0,0,.8));}
+  .pill{display:inline-flex; align-items:center; gap:10px; padding:7px 16px; border-radius:999px; font-size:13px; font-weight:700; background:rgba(246,197,0,.12); color:var(--gold); border:1px solid rgba(246,197,0,.38);}
+  .hero h1{font-size:clamp(64px,13vw,176px); line-height:.98; margin:18px 0 20px;}
+  .hero h1 span{display:inline-block; animation:rise .8s cubic-bezier(.2,.8,.2,1) both;}
+  .hero h1 span:nth-child(2){animation-delay:.12s;}
+  @keyframes rise{from{opacity:0; transform:translateY(50px) skewY(5deg);}}
+  .hero-p{max-width:520px; font-size:18px; color:#dcdcdc; margin-bottom:28px;}
+  .hero-ctas{display:flex; flex-wrap:wrap; gap:12px;}
+  .hero-stats{margin-top:52px; display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid rgba(255,255,255,.18);}
+  .hs{padding-top:18px;}
+  .hs b{display:block; font-family:var(--head); font-weight:400; font-size:44px; line-height:1.1; color:var(--gold);}
+  .hs span{color:#c4c4c4; font-size:13px;}
+  @media (max-width:700px){
+    .hero{padding:34px 18px 56px; min-height:0;}
+    .hero-photo{background-position:50% 0; background-size:auto 330px; opacity:.5;}
+    .hero-photo::after{background:linear-gradient(0deg,#050505 0,#050505 calc(100% - 330px),rgba(5,5,5,.35) 100%);}
+    .hero-crest{height:124px;}
+    .hero h1{font-size:19.5vw;}
+    .hero-p{font-size:16px;}
+    .hero-stats{margin-top:38px;}
+    .hs b{font-size:34px;}
   }
 
-  /* ---------- TEAMS (league pyramid) ---------- */
-  .division{margin-bottom:56px;}
-  .division-head{
-    display:flex; align-items:baseline; gap:14px; margin-bottom:20px;
-    border-bottom:2px solid var(--gold); padding-bottom:10px;
-  }
-  .division-head h3{font-size:22px;}
-  .division-head span{font-family:'Space Mono',monospace; font-size:11px; color:var(--grey); text-transform:uppercase;}
-  .team-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px;}
-  .team-card{
-    border:1px solid var(--line); padding:18px; background:var(--ink-2);
-    transition:border-color .15s;
-  }
-  .team-card:hover{border-color:var(--gold);}
-  .team-card h4{font-family:'Anton',sans-serif; font-size:19px; letter-spacing:0.4px; margin-bottom:8px;}
-  .team-card .league{font-family:'Space Mono',monospace; font-size:10px; color:var(--gold); text-transform:uppercase; letter-spacing:1px; margin-bottom:12px; display:block;}
-  .team-card ul{list-style:none;}
-  .team-card li{font-size:13px; color:var(--grey); margin-bottom:3px;}
-  .team-card li b{color:var(--paper); font-weight:600;}
-  .sponsor-card{text-align:center;}
-  .sponsor-logo-wrap{
-    display:flex; align-items:center; justify-content:center;
-    height:84px; margin-bottom:14px; border-radius:2px; padding:10px;
-  }
-  .sponsor-logo-wrap.light{background:#fff;}
-  .sponsor-logo-wrap.dark{background:#0c0c0d; border:1px solid var(--line);}
-  .sponsor-logo-wrap img{max-height:100%; max-width:100%; object-fit:contain;}
-  .card-actions{display:flex; gap:6px; margin-top:14px;}
-  .card-btn{
-    flex:1; text-align:center;
-    background:none; border:1px solid var(--gold); color:var(--gold);
-    font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.5px; text-transform:uppercase;
-    padding:9px 4px; cursor:pointer; transition:background .15s, color .15s; line-height:1.2;
-  }
-  .card-btn:hover{background:var(--gold); color:var(--ink);}
-  .card-btn.disabled{border-color:var(--line); color:var(--grey); cursor:default;}
-  .card-btn.disabled:hover{background:none; color:var(--grey);}
+  .ticker{background:var(--gold); color:#141000; overflow:hidden; padding:13px 0; transform:rotate(-1.5deg); margin:-12px -20px; position:relative; z-index:3;}
+  .ticker-in{display:flex; width:max-content; animation:tick 40s linear infinite; font-family:var(--head); font-size:23px; letter-spacing:.6px; text-transform:uppercase;}
+  .ticker:hover .ticker-in{animation-play-state:paused;}
+  .ticker-in span{padding-right:26px; white-space:nowrap;}
+  .ticker-in span::after{content:"✦"; font-size:16px; padding-left:26px;}
+  @keyframes tick{to{transform:translateX(-50%);}}
 
-  /* ---------- SQUAD OVERLAY ---------- */
-  .squad-overlay{
-    position:fixed; inset:0; z-index:100;
-    background:var(--ink); overflow-y:auto;
-    display:none; padding:0 0 60px;
-  }
-  .squad-overlay.open{display:block;}
-  .squad-topbar{
-    position:sticky; top:0; z-index:2;
-    background:rgba(12,12,13,0.94); backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);
-    display:flex; align-items:center; gap:16px; padding:16px 24px;
-  }
-  .squad-back{
-    background:none; border:1px solid var(--line); color:var(--paper);
-    font-family:'Space Mono',monospace; font-size:12px; text-transform:uppercase; letter-spacing:1px;
-    padding:8px 14px; cursor:pointer; transition:border-color .15s, color .15s;
-  }
-  .squad-back:hover{border-color:var(--gold); color:var(--gold);}
-  .squad-head{padding:44px 24px 24px; max-width:1160px; margin:0 auto;}
-  .squad-head .eyebrow{margin-bottom:8px; display:block;}
-  .squad-head h2{font-size:clamp(30px,6vw,48px); color:var(--gold);}
-  .squad-head .sub{color:var(--grey); font-family:'Space Mono',monospace; font-size:12px; text-transform:uppercase; letter-spacing:1px; margin-top:8px;}
-  .squad-body{max-width:1160px; margin:0 auto; padding:0 24px;}
-  .squad-group{margin-bottom:32px;}
-  .squad-group h3{font-size:16px; border-bottom:2px solid var(--gold); padding-bottom:8px; margin-bottom:14px;}
-  .squad-list{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px;}
-  .player{
-    display:flex; align-items:center; gap:12px;
-    border:1px solid var(--line); background:var(--ink-2); padding:12px 14px;
-  }
-  .player .num{
-    font-family:'Anton',sans-serif; font-size:18px; color:var(--gold);
-    min-width:26px; text-align:center;
-  }
-  .player .pname{font-size:14px; font-weight:600;}
-  .player .ppos{font-family:'Space Mono',monospace; font-size:10px; color:var(--grey); text-transform:uppercase;}
-  .squad-empty{
-    border:1px dashed var(--line); padding:40px 24px; text-align:center;
-    color:var(--grey); font-family:'Space Mono',monospace; font-size:13px;
-  }
-  .staff-line{color:var(--grey); font-size:13px; margin-top:4px;}
-  .staff-line b{color:var(--paper);}
-  .squad-gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:10px;}
-  .squad-gallery img{width:100%; aspect-ratio:1/1; object-fit:cover; border:1px solid var(--line); background:var(--ink-2);}
-  .gallery-video{width:100%; max-width:420px; display:block; margin:0 auto 10px; border:1px solid var(--line); background:var(--ink-2);}
-  @media (max-width:640px){ .squad-gallery{grid-template-columns:repeat(2,1fr);} }
+  /* sections */
+  .sec{padding:110px 28px; background:var(--black); position:relative; scroll-margin-top:50px;}
+  .sec-light{--accent:var(--green); background:var(--paper); color:var(--ink);}
+  .in{max-width:1140px; margin:0 auto;}
+  .sec-head{max-width:760px; margin:0 auto 48px; text-align:center;}
+  .eyebrow{font-size:12px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin-bottom:12px;}
+  .sec-head h2{font-size:clamp(42px,6.5vw,76px);}
+  .sec-head p{margin:14px auto 0; max-width:580px; font-size:17px; color:var(--muted);}
+  .sec-light .sec-head p{color:#5c5c5c;}
+  .center{text-align:center; margin-top:32px;}
+  .js .rv{opacity:0; transform:translateY(34px); transition:opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1);}
+  .js .rv.in-view{opacity:1; transform:none;}
+  .empty{max-width:620px; margin:0 auto; border-radius:26px; padding:42px 28px; text-align:center; background:var(--panel); border:1px solid var(--line);}
+  .sec-light .empty{background:#fff; border-color:#e4e4de;}
+  .empty img{height:62px; width:auto; margin:0 auto 16px;}
+  .empty h3{font-size:28px; margin-bottom:8px;}
+  .empty p{color:var(--muted);}
+  .sec-light .empty p{color:#5c5c5c;}
 
-  /* ---------- LEAGUE TABLES ---------- */
-  .table-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px;}
-  .table-card{
-    display:flex; flex-direction:column; gap:6px;
-    border:1px solid var(--line); padding:18px; background:var(--ink-2);
-    transition:border-color .15s;
-  }
-  a.table-card:hover{border-color:var(--gold);}
-  .table-card .t-team{font-family:'Anton',sans-serif; font-size:17px; letter-spacing:0.4px;}
-  .table-card .t-league{font-family:'Space Mono',monospace; font-size:10px; color:var(--grey); text-transform:uppercase; letter-spacing:1px;}
-  .table-card .t-cta{font-family:'Space Mono',monospace; font-size:11px; color:var(--gold); text-transform:uppercase; letter-spacing:1px; margin-top:8px;}
-  .table-card.pending{opacity:0.45;}
-  .table-card.pending .t-cta{color:var(--grey);}
+  /* fixtures */
+  .next{position:relative; overflow:hidden; isolation:isolate; background:var(--ink); color:#fff; border-radius:28px; padding:34px 30px; text-align:center;}
+  .next::before{content:""; position:absolute; z-index:-1; width:520px; height:520px; left:50%; bottom:-380px; margin-left:-260px; border-radius:50%; background:radial-gradient(circle,rgba(246,197,0,.36),transparent 66%);}
+  .versus{display:grid; grid-template-columns:1fr auto 1fr; align-items:start; gap:18px; max-width:760px; margin:24px auto 20px;}
+  .versus h3{font-size:clamp(23px,3.6vw,42px); margin-top:14px; overflow-wrap:anywhere;}
+  .versus .v{font-family:var(--head); font-size:24px; color:#8d8d8d; padding-top:32px;}
+  .bdg{width:96px; height:96px; margin:0 auto; display:grid; place-items:center;}
+  .bdg img{height:96px; width:auto;}
+  .bdg i{width:88px; height:88px; border-radius:50%; background:#1f1f1f; border:2px solid #3a3a3a; display:grid; place-items:center; font:400 30px var(--head); color:#d9d9d9;}
+  .next .when{font-family:var(--head); font-size:24px; color:var(--gold); text-transform:uppercase;}
+  .next .where{color:#c4c4c4; font-size:15px;}
+  .fx{margin-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .fx-row{display:flex; align-items:center; gap:18px; border-radius:20px; padding:16px 20px; background:#fff; border:1px solid #e4e4de; color:var(--ink);}
+  .sec:not(.sec-light) .fx-row{background:var(--panel); border-color:var(--line); color:#fff;}
+  .fx-date{flex:none; width:58px; text-align:center; font-family:var(--head); text-transform:uppercase; line-height:1.1; font-size:15px; color:var(--accent);}
+  .fx-date b{display:block; font-weight:400; font-size:34px; line-height:1;}
+  .fx-main{min-width:0; flex:1;}
+  .fx-main h4{font-size:21px;}
+  .fx-main p{font-size:13px; color:#5c5c5c;}
+  .sec:not(.sec-light) .fx-main p{color:var(--muted);}
+  .fx-tag{flex:none; font-size:12px; font-weight:800; padding:5px 11px; border-radius:999px; background:#ecece6; color:#333;}
+  .rt{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:34px;}
+  .rt button{min-height:44px; padding:9px 18px; border-radius:999px; border:2px solid var(--gold); background:var(--gold); color:#141000; font-weight:800; font-size:14px; cursor:pointer; transition:background .2s, border-color .2s;}
+  .rt button:hover{background:#ffdc4a;}
+  .rt button[aria-selected="true"]{background:#fff; border-color:#fff; box-shadow:0 0 0 4px rgba(255,255,255,.22);}
+  .r-head{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px; margin-bottom:16px;}
+  .r-head h3{font-size:34px;}
+  .r-list{display:grid; gap:12px;}
+  .r-item{background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:18px 20px;}
+  .r-item .d{display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 14px; font-size:13px; color:var(--muted);}
+  .r-line{display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:14px; margin-top:10px;}
+  .r-line h4{font-size:21px; overflow-wrap:break-word;}
+  .r-line h4:first-child{text-align:right;}
+  .r-line h4.us{color:var(--gold);}
+  .r-line b{font-family:var(--head); font-weight:400; font-size:28px; line-height:1; white-space:nowrap; background:#262626; border-radius:12px; padding:9px 14px;}
+  .r-item .t{margin-top:12px; font-size:15px; color:#d6d6d6; white-space:pre-line;}
+  .r-list:not(.all) .r-item:nth-child(n+6){display:none;}
+  @media (max-width:640px){.rt{gap:8px;} .rt button{padding:8px 14px;} .r-line{gap:10px;} .r-line h4{font-size:17px;} .r-line b{font-size:23px; padding:8px 11px;} .r-item{padding:16px 14px;}}
+  .lt{width:100%; border-collapse:collapse; font-size:15px;}
+  .lt th{font-size:13px; color:var(--muted); font-weight:700;}
+  .lt th,.lt td{padding:11px 6px; text-align:center; border-bottom:1px solid var(--line);}
+  .lt th:nth-child(2),.lt td:nth-child(2){text-align:left; overflow-wrap:anywhere;}
+  .lt td:last-child{font-weight:800;}
+  .lt tr.us td{background:rgba(246,197,0,.13); color:var(--gold); font-weight:700;}
+  .lt-note{margin-top:14px; font-size:13px; color:var(--muted);}
+  @media (max-width:640px){.lt{font-size:14px;} .lt th,.lt td{padding:10px 4px;}}
+  .note{margin-top:20px; text-align:center; font-size:14px; color:#5c5c5c;}
+  @media (max-width:760px){.fx{grid-template-columns:1fr;}}
 
-  /* ---------- COACHES ---------- */
-  .coach-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:16px;}
-  .coach-card{border:1px solid var(--line); padding:20px; text-align:left; background:var(--ink-2);}
-  .coach-avatar{
-    width:52px; height:52px; border-radius:50%;
-    background:linear-gradient(135deg,var(--gold),var(--gold-dim));
-    color:var(--ink); font-family:'Anton',sans-serif; font-size:20px;
-    display:flex; align-items:center; justify-content:center; margin-bottom:14px;
-  }
-  .coach-card h4{font-size:16px; font-family:'Inter',sans-serif; font-weight:700; margin-bottom:4px;}
-  .coach-card p{font-size:12px; color:var(--grey);}
+  .band img{width:100%; height:auto; border-radius:28px;}
 
-  /* ---------- PHOTOS ---------- */
-  .photo-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px;}
-  .photo-grid > *{aspect-ratio:1/1; overflow:hidden; background:var(--ink-2); border:1px solid var(--line);}
-  .photo-grid img{width:100%; height:100%; object-fit:cover;}
-  .photo-grid .ph-large{grid-column:span 2; grid-row:span 2; aspect-ratio:auto;}
-  .photo-placeholder{
-    display:flex; align-items:center; justify-content:center;
-    font-family:'Space Mono',monospace; font-size:11px; color:var(--grey); text-transform:uppercase; text-align:center; padding:10px;
-  }
-  @media (max-width:640px){
-    .photo-grid{grid-template-columns:repeat(2,1fr);}
-    .ph-large{grid-column:span 2;}
-  }
+  /* teams */
+  .tabs{display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-bottom:28px;}
+  .tabs button{padding:10px 18px; border-radius:999px; border:2px solid #d5d5ce; background:none; font-weight:700; font-size:14px; cursor:pointer; min-height:44px;}
+  .tabs button:hover{border-color:var(--ink);}
+  .tabs button[aria-selected="true"]{background:var(--ink); border-color:var(--ink); color:var(--gold);}
+  .team-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  .team-grid[hidden]{display:none;}
+  .team{position:relative; overflow:hidden; isolation:isolate; display:flex; flex-direction:column; background:var(--ink); color:#fff; border-radius:26px; padding:28px 26px 24px; transition:transform .3s, box-shadow .3s;}
+  .team::before{content:""; position:absolute; z-index:-1; right:-110px; bottom:-130px; width:280px; height:280px; border-radius:50%; background:radial-gradient(circle,rgba(246,197,0,.26),transparent 66%);}
+  .team:hover{transform:translateY(-6px); box-shadow:0 26px 50px rgba(0,0,0,.22);}
+  .team h3{font-size:34px;}
+  .team .lg{color:var(--gold); font-weight:700; font-size:13px; margin:6px 0 16px;}
+  .team li{font-size:14px; color:#b5b5b5; padding:3px 0;}
+  .team li b{color:#fff; font-weight:600;}
+  .team-act{display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:20px;}
+  .chip{display:inline-flex; align-items:center; min-height:42px; padding:8px 17px; border-radius:999px; font-size:13px; font-weight:800; border:0; background:var(--gold); color:#141000; cursor:pointer;}
+  .chip:hover{background:#fff;}
+  .chip.alt{background:rgba(255,255,255,.12); color:#fff;}
+  .chip.alt:hover{background:rgba(255,255,255,.24);}
+  .chip.off{background:none; border:1px solid #3a3a3a; color:#a3a3a3; cursor:default;}
+  @media (max-width:980px){.team-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:640px){.team-grid{grid-template-columns:1fr; gap:14px;}}
 
-  /* ---------- EVENTS ---------- */
-  .event-row{
-    display:flex; gap:24px; padding:24px 0; border-bottom:1px solid var(--line);
-    align-items:flex-start;
-  }
-  .event-date{
-    font-family:'Anton',sans-serif; text-align:center; min-width:70px; color:var(--gold);
-  }
-  .event-date .d{font-size:30px; line-height:1;}
-  .event-date .m{font-family:'Space Mono',monospace; font-size:11px; letter-spacing:1px; color:var(--grey); text-transform:uppercase;}
-  .event-body h4{font-size:17px; margin-bottom:6px; font-family:'Inter',sans-serif; font-weight:700;}
-  .event-body p{font-size:13px; color:var(--grey);}
+  /* coaches */
+  .coach-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+  .coach{display:flex; align-items:center; gap:14px; background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:16px;}
+  .coach i{flex:none; width:50px; height:50px; border-radius:50%; background:var(--gold); color:#141000; display:grid; place-items:center; font:400 19px var(--head);}
+  .coach h3{font-family:var(--body); font-weight:700; font-size:15px; line-height:1.3; letter-spacing:0; text-transform:none;}
+  .coach p{font-size:13px; line-height:1.4; color:var(--muted);}
+  .coach-grid:not(.all) .coach:nth-child(n+13){display:none;}
+  @media (max-width:1040px){.coach-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:640px){.coach-grid{grid-template-columns:1fr; gap:10px;} .coach-grid:not(.all) .coach:nth-child(n+7){display:none;}}
 
-  .news-item{padding:24px 0; border-bottom:1px solid var(--line);}
-  .news-item .news-date{font-family:'Space Mono',monospace; font-size:11px; color:var(--gold); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;}
-  .news-item h4{font-size:18px; margin-bottom:8px; font-family:'Inter',sans-serif; font-weight:700;}
-  .news-item p{font-size:14px; color:var(--grey); line-height:1.6;}
-  .news-item img{margin-top:14px; max-width:340px; width:100%; border:1px solid var(--line);}
-  .news-item video{margin-top:14px; max-width:340px; width:100%; border:1px solid var(--line); display:block;}
+  /* sponsors */
+  .sp-grid{display:flex; flex-wrap:wrap; justify-content:center; gap:16px;}
+  .sp{width:calc((100% - 64px)/5); background:#fff; border:1px solid #e4e4de; border-radius:22px; padding:14px 14px 18px; text-align:center;}
+  .sp div{height:128px; display:grid; place-items:center; margin-bottom:12px;}
+  .sp img{max-height:128px; max-width:100%; border-radius:10px; object-fit:contain;}
+  .sp h3{font-family:var(--body); font-weight:700; font-size:14px; line-height:1.3; letter-spacing:0; text-transform:none;}
+  .sp p{font-size:12.5px; line-height:1.4; color:#5c5c5c; margin-top:3px;}
+  @media (max-width:980px){.sp{width:calc((100% - 32px)/3);}}
+  @media (max-width:640px){.sp-grid{gap:12px;} .sp{width:calc((100% - 12px)/2);} .sp div{height:104px;} .sp img{max-height:104px;}}
 
-  footer{
-    border-top:1px solid var(--line); padding:48px 24px 32px; text-align:center;
-  }
-  footer .brand{justify-content:center; margin-bottom:16px;}
-  footer p{font-size:12px; color:var(--grey);}
-  footer .foot-links{margin-top:14px; display:flex; gap:18px; justify-content:center; font-family:'Space Mono',monospace; font-size:11px; text-transform:uppercase;}
-  footer .foot-links a:hover{color:var(--gold);}
+  /* events and news */
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px;}
+  .card{border-radius:24px; padding:24px; background:var(--panel); border:1px solid var(--line);}
+  .sec-light .card{background:#fff; border-color:#e4e4de;}
+  .card .d{font-weight:800; font-size:13px; color:var(--accent);}
+  .card h3{font-size:26px; margin:6px 0 8px;}
+  .card img,.card video{width:100%; margin-top:14px; border-radius:16px;}
 
-  .placeholder-banner{
-    background:var(--gold); color:var(--ink); font-family:'Space Mono',monospace;
-    font-size:12px; text-align:center; padding:8px 16px; letter-spacing:0.5px;
+  .last{text-align:center; padding:120px 24px; background:radial-gradient(ellipse at 50% 115%,rgba(246,197,0,.24),transparent 60%),#050505;}
+  .last h2{font-size:clamp(56px,11vw,140px);}
+  .last p{color:#c4c4c4; margin:14px 0 26px; font-size:17px;}
+  .last .hero-ctas{justify-content:center;}
+  footer{border-top:1px solid var(--line); padding:44px 18px 40px; text-align:center;}
+  footer .brand{justify-content:center;}
+  .foot-links{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 8px; max-width:560px; margin:16px auto;}
+  .foot-links a{font-weight:600; font-size:14px; padding:9px 10px;}
+  .foot-links a:hover{color:var(--gold);}
+  footer p{font-size:13px; color:var(--muted);}
+  @media (max-width:700px){.sec{padding:80px 18px;} .sec-head{margin-bottom:34px;} .next{padding:28px 16px;} .versus{gap:8px;} .bdg{height:76px; width:76px;} .bdg img{height:76px;} .bdg i{width:68px; height:68px; font-size:24px;} .versus .v{padding-top:24px;}}
+
+  /* photos pop-up */
+  .overlay{position:fixed; inset:0; z-index:100; background:var(--black); overflow-y:auto; display:none;}
+  .overlay.open{display:block;}
+  .ov-top{position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 18px; background:rgba(10,10,10,.94); border-bottom:1px solid var(--line);}
+  .ov-in{max-width:1140px; margin:0 auto; padding:40px 18px 70px;}
+  .ov-in h2{font-size:clamp(42px,8vw,76px);}
+  .ov-in .sub{color:var(--gold); font-weight:700; margin:6px 0 28px;}
+  .ov-in h3{font-size:24px; margin:26px 0 12px;}
+  .gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:12px;}
+  .gallery img{width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:18px; background:var(--panel);}
+  .ov-in video{width:100%; max-width:420px; border-radius:18px; display:block; background:var(--panel);}
+  .plist{display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px;}
+  .plist li{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:11px 15px; font-weight:600; font-size:14px;}
+  @media (max-width:640px){.gallery{grid-template-columns:1fr;}}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation:none!important; transition:none!important;}
+    .js .rv{opacity:1; transform:none;}
   }
-  /* ---------- BONUS BALL ---------- */
-  .bonus-ball{margin-top:48px; padding-top:40px; border-top:1px solid var(--line);}
-  .bb-head{margin-bottom:20px; max-width:520px;}
-  .bb-head h3{font-size:24px; margin-top:6px;}
-  .bb-head p{color:var(--grey); font-size:14px; margin-top:8px;}
-  .bb-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(46px,1fr)); gap:8px; max-width:640px;}
-  .bb-num{
-    aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;
-    font-family:'Space Mono',monospace; font-size:13px; font-weight:700;
-    border:1px solid var(--line); background:var(--ink-2); color:var(--paper);
-    cursor:pointer; transition:border-color .15s, background .15s;
-  }
-  .bb-num:hover{border-color:var(--gold);}
-  .bb-num.taken{color:var(--grey); background:transparent; cursor:default; opacity:0.4;}
-  .bb-num.taken:hover{border-color:var(--line);}
-  .bb-num.pending{color:var(--gold); border-color:var(--gold); opacity:0.6; cursor:default;}
-  .bb-overlay{
-    position:fixed; inset:0; z-index:200; background:rgba(0,0,0,0.7);
-    display:none; align-items:center; justify-content:center; padding:24px;
-  }
-  .bb-overlay.open{display:flex;}
-  .bb-modal{
-    background:var(--ink-2); border:1px solid var(--line); padding:28px;
-    max-width:360px; width:100%; position:relative;
-  }
-  .bb-close{
-    position:absolute; top:14px; right:14px; background:none; border:none;
-    color:var(--grey); font-size:22px; cursor:pointer; line-height:1;
-  }
-  .bb-close:hover{color:var(--gold);}
-  .bb-label{display:block; font-family:'Space Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.5px; color:var(--grey); margin-bottom:6px;}
-  .bb-input{
-    width:100%; padding:10px 12px; margin-bottom:14px; background:var(--ink);
-    border:1px solid var(--line); color:var(--paper); font-size:14px; font-family:inherit;
-  }
-  .bb-error{color:#e2564f; font-size:12px; margin:-6px 0 14px;}
 </style>
 </head>
 <body>
 
-
-<header class="site-nav">
-  <div class="nav-inner">
-    <a class="brand" href="#top">
-      <img src="assets/crest_shield.png" alt="St James' Swifts FC crest">
-      <span>St James' Swifts</span>
-    </a>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
-    <nav class="links" id="navLinks">
-      <a href="#fixtures">Fixtures</a>
-      <a href="#results">Results</a>
-      <a href="#teams">Teams</a>
-      <a href="#coaches">Coaches</a>
-      <a href="#committee">Committee</a>
-      <a href="#sponsors">Sponsors</a>
-      <a href="#events">Events &amp; Fundraising</a>
-      <a href="#news">News</a>
-    </nav>
-  </div>
-</header>
-
-<div id="homeBlock">
-<div id="top" class="hero">
-  <img class="hero-crest" src="assets/crest_gold.png" alt="St James' Swifts FC crest">
-  <h1><small>Est. Belfast</small>Up The Swifts</h1>
-  <p class="tag">Twenty teams. One club. From Mini Swifts to the National Conference.</p>
-  <div class="cta-row">
-    <a class="btn btn-solid" href="#fixtures">Latest Results</a>
-    <a class="btn btn-outline" href="#teams">Our Teams</a>
-  </div>
-  <div class="social-row">
-    <a class="social-link" href="https://www.instagram.com/stjamesswiftsfc/" target="_blank" rel="noopener" aria-label="Instagram">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-      <span>Instagram</span>
-    </a>
-    <a class="social-link" href="https://www.facebook.com/stjamesswiftsfootballclub" target="_blank" rel="noopener" aria-label="Facebook">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
-      <span>Facebook</span>
-    </a>
-  </div>
-</div>
-
-<div class="ticker-band">
-  <div class="ticker-track" id="tickerTrack"><!-- filled by JS --></div>
-</div>
-</div>
-
-<main class="wrap">
-  <button class="back-home" id="backHomeBtn">&larr; Home</button>
-
-
-  <section id="fixtures" class="page-section">
-    <div class="head">
-      <span class="eyebrow">Matchday</span>
-      <h2>Fixtures</h2>
-      <p>Upcoming games across the club. Played matches move to Results automatically.</p>
-    </div>
-
-    <div id="fixtureList"></div>
-    <p class="fixture-note">1st Team: pre-season friendlies &amp; National Conference League 2026-27 · Ladies: NIWFA Championship 2026.</p>
-  </section>
-
-  <hr class="divider">
-
-  <section id="results" class="page-section">
-    <div class="head">
-      <span class="eyebrow">Full Time</span>
-      <h2>Results</h2>
-      <p>How the club's been getting on.</p>
-    </div>
-    <div id="resultsList"></div>
-  </section>
-
-  <hr class="divider">
-
-  <section id="teams" class="page-section">
-    <div class="head">
-      <span class="eyebrow">The Club</span>
-      <h2>Teams</h2>
-      <p>St James' Swifts run sides from Mini Swifts right through to First Team senior football.</p>
-    </div>
-    <div id="divisions"></div>
-  </section>
-
-  <hr class="divider">
-
-  <section id="committee" class="page-section">
-    <div class="head">
-      <span class="eyebrow">Off The Pitch</span>
-      <h2>Committee</h2>
-      <p>The people who keep St James' Swifts running.</p>
-    </div>
-    <div class="coach-grid" id="committeeGrid"></div>
-  </section>
-
-  <hr class="divider">
-
-  <section id="sponsors" class="page-section">
-    <div class="head">
-      <span class="eyebrow">Thank You</span>
-      <h2>Sponsors</h2>
-      <p>The local businesses backing every team at the club.</p>
-    </div>
-    <div class="team-grid" id="sponsorGrid"></div>
-  </section>
-
-  <hr class="divider">
-
-  <section id="coaches" class="page-section">
-    <div class="head">
-      <span class="eyebrow">Behind The Team</span>
-      <h2>Coaches &amp; Managers</h2>
-      <p>The people running training, picking teams and driving minibuses every week.</p>
-    </div>
-    <div class="coach-grid" id="coachGrid"></div>
-  </section>
-
-  <hr class="divider">
-
-  <section id="events" class="page-section">
-    <div class="head">
-      <span class="eyebrow">What's On</span>
-      <h2>Events &amp; Fundraising</h2>
-      <p>Upcoming dates for the diary.</p>
-    </div>
-    <div id="eventList"></div>
-
-    <div class="bonus-ball" id="bonusBall">
-      <div class="bb-head">
-        <span class="eyebrow">Weekly Draw</span>
-        <h3>Bonus Ball</h3>
-        <p>Pick your number, £5 a week by card. Winner is whatever number matches that Saturday's Irish Lottery bonus ball.</p>
-      </div>
-      <div class="bb-grid" id="bbGrid"><div class="squad-empty">Loading numbers…</div></div>
-    </div>
-
-    <div class="bb-overlay" id="bbOverlay">
-      <div class="bb-modal">
-        <button class="bb-close" id="bbClose" aria-label="Close">&times;</button>
-        <div class="eyebrow">Number <span id="bbSelectedNum"></span></div>
-        <h3 style="margin:8px 0 18px;">Claim this number</h3>
-        <label class="bb-label" for="bbName">Name</label>
-        <input class="bb-input" id="bbName" type="text" autocomplete="name">
-        <label class="bb-label" for="bbEmail">Email</label>
-        <input class="bb-input" id="bbEmail" type="email" autocomplete="email">
-        <label class="bb-label" for="bbPhone">Phone (optional)</label>
-        <input class="bb-input" id="bbPhone" type="tel" autocomplete="tel">
-        <div class="bb-error hidden" id="bbError"></div>
-        <button class="btn btn-solid" id="bbSubmit" style="width:100%; margin-top:6px; cursor:pointer;">Subscribe — £5/week</button>
-      </div>
-    </div>
-  </section>
-
-  <hr class="divider">
-
-  <section id="news" class="page-section">
-    <div class="head">
-      <span class="eyebrow">Latest</span>
-      <h2>News</h2>
-      <p>Club updates, results roundups and announcements.</p>
-    </div>
-    <div id="newsList"></div>
-  </section>
-
-</main>
-
-<div class="squad-overlay" id="squadOverlay">
-  <div class="squad-topbar">
-    <button class="squad-back" id="squadBack">&larr; Back</button>
-    <img src="assets/crest_shield.png" alt="" style="width:26px;height:30px;object-fit:contain;">
-    <span style="font-family:'Anton',sans-serif;font-size:16px;">St James' Swifts</span>
-  </div>
-  <div class="squad-head">
-    <span class="eyebrow">Squad</span>
-    <h2 id="squadTitle"></h2>
-    <div class="sub" id="squadSub"></div>
-  </div>
-  <div class="squad-body" id="squadBody"></div>
-</div>
-
-<footer>
-  <a class="brand" href="#top">
-    <img src="assets/crest_shield.png" alt="St James' Swifts FC crest" style="width:32px;height:36px;object-fit:contain;">
-    <span style="font-family:'Anton',sans-serif; font-size:16px;">St James' Swifts FC</span>
-  </a>
-  <p>Belfast, Northern Ireland</p>
-  <div class="social-row" style="margin-top:16px;">
-    <a class="social-link" href="https://www.instagram.com/stjamesswiftsfc/" target="_blank" rel="noopener" aria-label="Instagram">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-      <span>Instagram</span>
-    </a>
-    <a class="social-link" href="https://www.facebook.com/stjamesswiftsfootballclub" target="_blank" rel="noopener" aria-label="Facebook">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
-      <span>Facebook</span>
-    </a>
-  </div>
-  <div class="foot-links">
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><img src="assets/crest_shield.png" alt=""><span>St James' Swifts</span></a>
+  <nav class="nav-links" id="navLinks" aria-label="Main">
     <a href="#fixtures">Fixtures</a>
     <a href="#results">Results</a>
     <a href="#teams">Teams</a>
     <a href="#coaches">Coaches</a>
-    <a href="#committee">Committee</a>
     <a href="#sponsors">Sponsors</a>
     <a href="#events">Events</a>
     <a href="#news">News</a>
+  </nav>
+  <div class="nav-right">
+    <a class="nav-ic" href="https://www.instagram.com/stjamesswiftsfc/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a class="nav-ic" href="https://www.facebook.com/stjamesswiftsfootballclub" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
   </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="hero-photo" aria-hidden="true"></div>
+  <div class="hero-bigword" aria-hidden="true">ST JAMES' SWIFTS</div>
+  <div class="hero-in">
+    <img class="hero-crest" src="assets/crest_gold.png" alt="St James' Swifts FC crest">
+    <div class="pill">Est. Belfast</div>
+    <h1><span>Up the</span> <span class="hl">Swifts</span></h1>
+    <p class="hero-p">Twenty teams. One club. From Mini Swifts to the National Conference.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-gold" href="#results">Latest results</a>
+      <a class="btn btn-ghost" href="#teams">Our teams</a>
+    </div>
+  </div>
+  <div class="hero-stats" id="stats"></div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-in" id="tickerTrack"></div></div>
+
+<section class="sec sec-light" id="fixtures"><div class="in">
+  <div class="sec-head rv"><div class="eyebrow">Matchday</div><h2>Next <span class="hl">fixtures</span></h2><p>Upcoming games across the club.</p></div>
+  <div id="fixtureList"></div>
+  <p class="note">1st Team: pre-season friendlies &amp; National Conference League 2026-27 · Ladies: NIWFA Championship 2026.</p>
+</div></section>
+
+<section class="sec" id="results"><div class="in">
+  <div class="sec-head rv"><div class="eyebrow">Full time</div><h2>Latest <span class="hl">results</span></h2><p>How the club's been getting on.</p></div>
+  <div class="rt rv" id="resultTabs" role="tablist" aria-label="Choose a team"></div>
+  <div id="resultsList" role="tabpanel" aria-live="polite"></div>
+</div></section>
+
+<section class="sec sec-light" id="teams"><div class="in">
+  <div class="sec-head rv"><div class="eyebrow">The club</div><h2>Our <span class="hl">teams</span></h2><p>St James' Swifts run sides from Mini Swifts right through to First Team senior football.</p></div>
+  <div class="tabs" id="teamTabs" role="tablist" aria-label="Team groups"></div>
+  <div id="divisions"></div>
+</div></section>
+
+<section class="sec" id="coaches"><div class="in">
+  <div class="sec-head rv"><div class="eyebrow">Behind the team</div><h2>Coaches &amp; <span class="hl">managers</span></h2><p>The people running training, picking teams and driving minibuses every week.</p></div>
+  <div class="coach-grid" id="coachGrid"></div>
+  <div class="center"><button class="btn btn-ghost" id="allCoaches" type="button"></button></div>
+</div></section>
+
+<section class="sec sec-light" id="sponsors"><div class="in">
+  <div class="sec-head rv"><div class="eyebrow">Thank you</div><h2>Our <span class="hl">sponsors</span></h2><p>The local businesses backing every team at the club.</p></div>
+  <div class="sp-grid" id="sponsorGrid"></div>
+</div></section>
+
+<section class="sec" id="events"><div class="in">
+  <div class="sec-head rv"><div class="eyebrow">What's on</div><h2>Events &amp; <span class="hl">fundraising</span></h2></div>
+  <div id="eventList"></div>
+</div></section>
+
+<section class="sec sec-light" id="news"><div class="in">
+  <div class="sec-head rv"><div class="eyebrow">Latest</div><h2>Club <span class="hl">news</span></h2></div>
+  <div id="newsList"></div>
+</div></section>
+
+<section class="last">
+  <h2>One club. <span class="hl">Twenty teams.</span></h2>
+  <p>Follow the Swifts for match days and club updates.</p>
+  <div class="hero-ctas">
+    <a class="btn btn-gold" href="https://www.facebook.com/stjamesswiftsfootballclub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg> Facebook</a>
+    <a class="btn btn-ghost" href="https://www.instagram.com/stjamesswiftsfc/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> Instagram</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a class="brand" href="#top"><img src="assets/crest_shield.png" alt=""><span>St James' Swifts FC</span></a>
+  <nav class="foot-links" aria-label="Footer">
+    <a href="#fixtures">Fixtures</a><a href="#results">Results</a><a href="#teams">Teams</a><a href="#coaches">Coaches</a><a href="#sponsors">Sponsors</a><a href="#events">Events</a><a href="#news">News</a>
+  </nav>
+  <p>Belfast, Northern Ireland</p>
 </footer>
 
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="ovTitle">
+  <div class="ov-top"><span class="brand"><img src="assets/crest_shield.png" alt=""><span>St James' Swifts</span></span><button class="chip" id="ovClose" type="button">Close</button></div>
+  <div class="ov-in"><h2 id="ovTitle"></h2><div class="sub" id="ovSub"></div><div id="ovBody"></div></div>
+</div>
+
 <script>
-  // nav toggle
-  document.getElementById('navToggle').addEventListener('click', ()=>{
-    document.getElementById('navLinks').classList.toggle('open');
-  });
-
-  // ---------- SECTION ROUTER ----------
-  // Landing page shows only the hero/ticker. Menu links load one section at a time.
-  const homeBlock = document.getElementById('homeBlock');
-  const ROUTABLE = ['fixtures','results','teams','coaches','committee','sponsors','events','news'];
-
-  function showRoute(hash){
-    const id = (hash || '').replace('#','');
-    document.getElementById('navLinks').classList.remove('open');
-    const backBtn = document.getElementById('backHomeBtn');
-    if(ROUTABLE.includes(id)){
-      document.querySelectorAll('main .page-section').forEach(s=>s.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      homeBlock.classList.add('hidden');
-      backBtn.style.display = '';
-    } else {
-      document.querySelectorAll('main .page-section').forEach(s=>s.classList.remove('active'));
-      homeBlock.classList.remove('hidden');
-      backBtn.style.display = 'none';
-    }
-    window.scrollTo(0,0);
-  }
-
-  // any link pointing at a routable section (nav, footer, hero buttons) uses the router
-  document.querySelectorAll('a[href^="#"]').forEach(a=>{
-    const id = a.getAttribute('href').replace('#','');
-    if(ROUTABLE.includes(id) || id === 'top'){
-      a.addEventListener('click', (e)=>{
-        e.preventDefault();
-        history.pushState(null,'', a.getAttribute('href'));
-        showRoute(a.getAttribute('href'));
-      });
-    }
-  });
-  document.getElementById('backHomeBtn').addEventListener('click', ()=>{
-    history.pushState(null,'', '#top');
-    showRoute('#top');
-  });
-  window.addEventListener('popstate', ()=> showRoute(location.hash));
-
-  // ---------- DATA ----------
+  // ==================== CONTENT ====================
   const divisions = [
     {
       name:"Seniors",
@@ -736,17 +424,12 @@
     }
   ];
 
-  // League table URLs per team (add as you get them; missing = "Table soon")
-  const leagueUrls = {
-    "1st Team": "https://comet.irishfa.com/dlink?p=dHlwZT1UWVBFX01BVENILGlkPTQ4NTI1NzI5",
-    "Reserves": "https://comet.irishfa.com/dlink?p=dHlwZT1UWVBFX01BVENILGlkPTQ5MzQzMjcw",
-    "Strollers": "https://comet.irishfa.com/dlink?p=dHlwZT1UWVBFX01BVENILGlkPTQ5ODk1MzQx",
-    "Ladies": "https://comet.irishfa.com/dlink?p=dHlwZT1UWVBFX01BVENILGlkPTQ2NDM0MTQ2"
-    // "2013s": "https://...",
+  // League table URLs per team (missing = "Table soon")
+const leagueUrls = {
+    // only for a team with no table in "leagueTables": "Ladies": "https://...",
   };
 
-  // Team photos: list image paths per team, e.g. ["assets/photos/1st-1.jpg", ...]
-  // Empty array = "Photos coming soon".
+  // Team photos: list image paths per team. Not listed = "Photos coming soon".
   const teamPhotos = {
     "1st Team": ["assets/champions.jpg","assets/photos/1st-team-1.jpg","assets/photos/1st-team-2.jpg","assets/photos/1st-team-3.jpg"],
     "Strollers": ["assets/photos/strollers-1.jpg","assets/photos/strollers-2.jpg"],
@@ -767,37 +450,7 @@
     "Mini Swifts": ["assets/photos/mini-swifts-week1.mp4"]
   };
 
-  const divWrap = document.getElementById('divisions');
-  divisions.forEach(div=>{
-    const section = document.createElement('div');
-    section.className = 'division';
-    section.innerHTML = `
-      <div class="division-head">
-        <h3>${div.name}</h3>
-        <span>${div.note}</span>
-      </div>
-      <div class="team-grid">
-        ${div.teams.map((t,ti)=>`
-          <div class="team-card">
-            <h4>${t.name}</h4>
-            <span class="league">${t.league}</span>
-            <ul>${t.people.map(p=>`<li>${p[0]}: <b>${p[1]}</b></li>`).join('')}</ul>
-            <div class="card-actions">
-              ${t.name !== "Mini Swifts"
-                ? (leagueUrls[t.name]
-                    ? `<a class="card-btn" href="${leagueUrls[t.name]}" target="_blank" rel="noopener">League Table</a>`
-                    : `<span class="card-btn disabled">Table soon</span>`)
-                : ``}
-              <button class="card-btn photos-btn" data-team="${t.name}">Photos</button>
-            </div>
-          </div>`).join('')}
-      </div>`;
-    divWrap.appendChild(section);
-  });
-
-  // ---------- SQUADS ----------
-  // Fill each team's players here. Format: {num, name, pos}. pos optional.
-  // Leave the array empty [] to show a "squad coming soon" message.
+  // Players per team: {name, pos}. Leave [] if not confirmed.
   const squads = {
     "1st Team": [],
     "Reserves": [],
@@ -836,131 +489,8 @@
     "2017s": [], "2018s": [], "2019s": [], "2020s / 2021s": [], "Mini Swifts": []
   };
 
-  // quick lookup of team meta (league + staff) by name
-  const teamMeta = {};
-  divisions.forEach(div=>div.teams.forEach(t=>{ teamMeta[t.name] = t; }));
-
-  const overlay = document.getElementById('squadOverlay');
-  const squadTitle = document.getElementById('squadTitle');
-  const squadSub = document.getElementById('squadSub');
-  const squadBody = document.getElementById('squadBody');
-  const squadEyebrow = overlay.querySelector('.squad-head .eyebrow');
-
-  function openTeamView(teamName, mode){
-    const meta = teamMeta[teamName];
-    squadTitle.textContent = teamName;
-    squadSub.textContent = meta ? meta.league : '';
-    squadEyebrow.textContent = mode === 'photos' ? 'Photos' : 'Squad';
-
-    let html = '';
-    if(mode === 'photos'){
-      const pics = teamPhotos[teamName] || [];
-      if(pics.length){
-        const vids = pics.filter(s=>s.toLowerCase().endsWith('.mp4'));
-        const imgs = pics.filter(s=>!s.toLowerCase().endsWith('.mp4'));
-        html += '<div class="squad-group">';
-        vids.forEach(src=>{
-          const poster = src.replace(/\.mp4$/i, '-poster.jpg');
-          html += `<video class="gallery-video" controls playsinline preload="none" poster="${poster}"><source src="${src}" type="video/mp4"></video>`;
-        });
-        if(imgs.length){
-          html += '<div class="squad-gallery">';
-          imgs.forEach(src=>{ html += `<img src="${src}" alt="${teamName} photo" loading="lazy">`; });
-          html += '</div>';
-        }
-        html += '</div>';
-      } else {
-        html += '<div class="squad-empty">Photos coming soon.</div>';
-      }
-    } else {
-      // staff
-      if(meta && meta.people.length){
-        html += '<div class="squad-group"><h3>Coaching Staff</h3>';
-        meta.people.forEach(p=>{ html += `<div class="staff-line">${p[0]}: <b>${p[1]}</b></div>`; });
-        html += '</div>';
-      }
-      // players — grouped by position when positions are present
-      const players = squads[teamName] || [];
-      if(players.length){
-        const order = ["Goalkeeper","Defender","Midfielder","Forward"];
-        const hasPos = players.some(p=>p.pos);
-        if(hasPos){
-          const groups = {};
-          players.forEach(p=>{ const k = p.pos || "Squad"; (groups[k] = groups[k] || []).push(p); });
-          const keys = [...order.filter(o=>groups[o]), ...Object.keys(groups).filter(k=>!order.includes(k))];
-          keys.forEach(k=>{
-            html += `<div class="squad-group"><h3>${k}s</h3><div class="squad-list">`;
-            groups[k].forEach(pl=>{
-              html += `<div class="player"><span class="num">${pl.num || ''}</span><div><div class="pname">${pl.name}</div></div></div>`;
-            });
-            html += '</div></div>';
-          });
-        } else {
-          html += '<div class="squad-group"><h3>Players</h3><div class="squad-list">';
-          players.forEach(pl=>{
-            html += `<div class="player"><span class="num">${pl.num || ''}</span><div><div class="pname">${pl.name}</div></div></div>`;
-          });
-          html += '</div></div>';
-        }
-      } else {
-        html += '<div class="squad-empty">Squad list coming soon.</div>';
-      }
-    }
-    squadBody.innerHTML = html;
-    overlay.classList.add('open');
-    overlay.scrollTop = 0;
-    document.body.style.overflow = 'hidden';
-    location.hash = (mode === 'photos' ? 'photos-' : 'squad-') + encodeURIComponent(teamName);
-  }
-
-  function closeTeamView(){
-    overlay.classList.remove('open');
-    document.body.style.overflow = '';
-    if(location.hash.startsWith('#squad-') || location.hash.startsWith('#photos-') || location.hash === '#all-fixtures'){
-      history.replaceState(null,'','#fixtures');
-    }
-  }
-
-  document.querySelectorAll('.squad-btn').forEach(btn=>{
-    btn.addEventListener('click', ()=> openTeamView(btn.dataset.team, 'squad'));
-  });
-  document.querySelectorAll('.photos-btn').forEach(btn=>{
-    btn.addEventListener('click', ()=> openTeamView(btn.dataset.team, 'photos'));
-  });
-  document.getElementById('squadBack').addEventListener('click', closeTeamView);
-  // deep-link support
-  if(location.hash.startsWith('#squad-')){
-    const t = decodeURIComponent(location.hash.replace('#squad-',''));
-    if(teamMeta[t]){ showRoute('#teams'); openTeamView(t, 'squad'); }
-  } else if(location.hash.startsWith('#photos-')){
-    const t = decodeURIComponent(location.hash.replace('#photos-',''));
-    if(teamMeta[t]){ showRoute('#teams'); openTeamView(t, 'photos'); }
-  }
-
-  // ---------- COACHES (deduped) ----------
-  const coachMap = {};
-  divisions.forEach(div=>div.teams.forEach(t=>{
-    t.people.forEach(([role,name])=>{
-      if(name === "TBC") return;
-      if(!coachMap[name]) coachMap[name] = [];
-      coachMap[name].push(`${role}, ${t.name}`);
-    });
-  }));
-  const coachGrid = document.getElementById('coachGrid');
-  Object.entries(coachMap).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([name,roles])=>{
-    const initials = name.split(' ').map(w=>w[0]).slice(0,2).join('');
-    const card = document.createElement('div');
-    card.className = 'coach-card';
-    card.innerHTML = `
-      <div class="coach-avatar">${initials}</div>
-      <h4>${name}</h4>
-      <p>${roles.join(' &middot; ')}</p>`;
-    coachGrid.appendChild(card);
-  });
-
-  // ---------- FIXTURES ----------
   // iso date + optional time. group: "Pre-Season" or "League". tag = short comp label.
-  // Add score:"2-1" once played; past-dated games auto-move to Results.
+  // A game leaves Fixtures by itself the day after it's played. Add its score to "results" below.
   const fixtures = [
     // 1st Team pre-season friendlies
     {team:"1st Team", opp:"Desertmartin", iso:"2026-07-11", time:"14:00", venue:"Dromore Road", home:false, group:"Pre-Season", tag:"Friendly"},
@@ -1002,300 +532,310 @@
     {team:"Ladies", opp:"Sion Swifts Ladies", iso:"2026-09-09", time:"19:45", venue:"Melvin 3G", home:false, group:"League", tag:"NIWFA"},
   ];
 
-  const MONTHS = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
-  const DAYS = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
-  function fmtDate(f){
-    const d = new Date(f.iso + "T00:00:00");
-    // default: any Saturday without a set time kicks off 3pm
-    let time = f.time;
-    if(!time && d.getDay() === 6) time = "15:00";
-    let s = `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
-    if(time){
-      let [h,m] = time.split(':').map(Number);
-      const ap = h>=12 ? 'PM':'AM'; const h12 = ((h+11)%12)+1;
-      s += ` · ${h12}${m? ':'+String(m).padStart(2,'0'):''}${ap} KO`;
-    }
-    return s;
-  }
-  function isPast(f){
-    const d = new Date(f.iso + "T23:59:59");
-    return d < new Date();
-  }
+  // Results, any order: {team:"2012s", opp:"Example FC", iso:"2027-01-09", home:true, score:"2-1", comp:"League", text:"Short write-up"}
+  // team must match a name in "divisions". score is home side first, as you'd read it. comp and text are optional,
+  // and a write-up can go in without a score. Only this season shows (from 1 July), so nothing needs deleting each summer.
+  const results = [
+  ];
 
-  const oppBadge = (name)=>{
-    const initials = name.split(' ').filter(w=>w[0]===w[0].toUpperCase()).map(w=>w[0]).slice(0,2).join('');
-    return `<span class="badge-generic">${initials}</span>`;
+  // League tables: "1st Team": {date:"9 Jan 2027", us:"St James' Swifts", rows:[["Team name",P,W,D,L,GD,Pts], ...]}, in table order.
+  const leagueTables = {
+    "1st Team": {date:"31 Dec 2026", us:"St James' Swifts", rows:[
+      ["Portstewart", 13, 12, 0, 1, 31, 36],
+      ["Dergview", 14, 8, 2, 4, 8, 26],
+      ["Dollingstown", 15, 7, 4, 4, 7, 25],
+      ["Oxford Sunnyside", 14, 7, 3, 4, 11, 24],
+      ["Ballymacash Rangers", 15, 7, 3, 5, 7, 24],
+      ["Rosario YC", 15, 7, 2, 6, 14, 23],
+      ["St James' Swifts", 11, 6, 4, 1, 10, 22],
+      ["Lisburn Distillery", 15, 6, 2, 7, 1, 20],
+      ["Ballyclare Comrades", 15, 4, 5, 6, -3, 17],
+      ["Knockbreda", 16, 4, 2, 10, -14, 14],
+      ["Coagh United", 14, 3, 3, 8, -7, 12],
+      ["Banbridge Town", 15, 0, 0, 15, -65, 0]
+    ]},
+    "Reserves": {date:"31 Dec 2026", us:"St James' Swifts Reserves", rows:[
+      ["Holywood II", 13, 10, 1, 2, 36, 31],
+      ["Albert Foundry II", 13, 8, 4, 1, 22, 28],
+      ["Dunmurry YM II", 12, 7, 3, 2, 25, 24],
+      ["St James' Swifts Reserves", 10, 7, 1, 2, 26, 22],
+      ["St Oliver Plunkett II", 12, 6, 1, 5, 10, 19],
+      ["Dromara Village II", 11, 6, 0, 5, 0, 18],
+      ["Shamrock II", 12, 5, 3, 4, -3, 18],
+      ["Newhill II", 11, 4, 2, 5, 0, 14],
+      ["Bloomfield II", 13, 4, 1, 8, -8, 13],
+      ["Woodvale II", 10, 3, 2, 5, -17, 11],
+      ["Shorts II", 11, 2, 3, 6, -10, 9],
+      ["Bangor Amateurs II", 12, 2, 3, 7, -21, 9],
+      ["Lisburn Rangers II", 10, 2, 2, 6, -27, 8],
+      ["St Lukes II", 12, 2, 0, 10, -33, 6]
+    ]},
+    "Strollers": {date:"31 Dec 2026", us:"St James' Swifts Strollers", rows:[
+      ["St James' Swifts Strollers", 10, 10, 0, 0, 50, 30],
+      ["Clonard III", 13, 9, 2, 2, 26, 29],
+      ["Moneyreagh", 8, 6, 0, 2, 13, 18],
+      ["Clifton Celtic", 9, 4, 2, 3, 6, 14],
+      ["Crumlin Celtic", 9, 3, 4, 2, 7, 13],
+      ["Crumlin United U21", 10, 3, 2, 5, 1, 11],
+      ["Carnmoney", 11, 3, 2, 6, -12, 11],
+      ["Fanyard Rovers", 9, 3, 1, 5, 0, 10],
+      ["Glanville Rec", 9, 1, 0, 8, -45, 3],
+      ["Blackstaff", 10, 0, 1, 9, -46, 1]
+    ]},
+    "2009s": {date:"31 Dec 2026", us:"St James' Swifts", rows:[
+      ["Willowbank United", 11, 10, 0, 1, 34, 30],
+      ["Bloomfield 2009 A", 10, 7, 1, 2, 19, 22],
+      ["Crumlin United", 11, 7, 0, 4, 10, 21],
+      ["Rosario Youth", 9, 5, 1, 3, 14, 16],
+      ["St Malachys OB Galactico's", 10, 5, 1, 4, -10, 16],
+      ["Comber Rec Social", 11, 2, 2, 7, -11, 8],
+      ["St James' Swifts", 10, 1, 3, 6, -14, 6],
+      ["Antrim Soccer Academy", 12, 0, 2, 10, -42, 2]
+    ]},
+    "2010s": {date:"31 Dec 2026", us:"St James' Swifts", rows:[
+      ["Kelvin Youth", 10, 8, 1, 1, 20, 25],
+      ["St James' Swifts", 10, 7, 1, 2, 14, 22],
+      ["1st Bangor", 10, 6, 2, 2, 11, 20],
+      ["Sirocco Works Colts", 9, 6, 1, 2, 16, 19],
+      ["Carnmoney", 9, 6, 1, 2, 6, 19],
+      ["Wellington Rec Youth Colts", 8, 3, 2, 3, -4, 11],
+      ["Rosario Colts", 10, 3, 2, 5, -6, 11],
+      ["Carryduff Colts 2010 (D)", 10, 2, 0, 8, -41, 6],
+      ["Newhill (C)", 16, 0, 0, 16, -16, 0]
+    ]},
+    "2012s": {date:"31 Dec 2026", us:"St James' Swifts", rows:[
+      ["Knockbreda Academy", 11, 8, 1, 2, 12, 25],
+      ["Crumlin Star Colts", 10, 6, 2, 2, 22, 20],
+      ["Bloomfield", 10, 6, 1, 3, 7, 19],
+      ["St James' Swifts", 10, 6, 1, 3, 1, 19],
+      ["Immaculata", 10, 4, 4, 2, 4, 16],
+      ["Northend United", 11, 5, 1, 5, -1, 16],
+      ["Albert Foundry Academy", 11, 5, 0, 6, -16, 15],
+      ["Celtic Bhoys", 9, 4, 2, 3, -2, 14],
+      ["Dromara Village", 8, 4, 0, 4, -9, 12],
+      ["Greenisland", 18, 0, 0, 18, -18, 0]
+    ]},
+    "2013s": {date:"31 Dec 2026", us:"St James' Swifts", rows:[
+      ["Carryduff Colts 2013 (A)", 9, 7, 2, 0, 17, 23],
+      ["Sandy Row 2013 Bulls", 7, 5, 0, 2, 5, 15],
+      ["Willowbank", 9, 4, 2, 3, 6, 14],
+      ["St Oliver Plunkett", 8, 3, 3, 2, 4, 12],
+      ["St James' Swifts", 8, 3, 3, 2, 0, 12],
+      ["Portavogie Rangers", 5, 3, 0, 2, 3, 9],
+      ["Bangor YM", 9, 2, 1, 6, -13, 7],
+      ["Bloomfield (A)", 6, 0, 2, 4, -11, 2],
+      ["Larne", 7, 0, 1, 6, -11, 1]
+    ]},
+    "2013 Colts": {date:"31 Dec 2026", us:"St James' Swifts Colts", rows:[
+      ["St James' Swifts Colts", 10, 9, 0, 1, 31, 27],
+      ["ACFC Hawks", 11, 8, 1, 2, 22, 25],
+      ["St Malachys Titans", 11, 8, 0, 3, 2, 24],
+      ["Dunmurry Youth Colts", 10, 6, 2, 2, 14, 20],
+      ["Ballynagross (B)", 11, 5, 1, 5, 0, 16],
+      ["Carnmoney (B)", 10, 4, 2, 4, 3, 14],
+      ["Rosario Whites", 13, 2, 0, 11, -58, 6],
+      ["Tullycarnet Girls", 14, 0, 0, 14, -14, 0]
+    ]}
   };
-  const swiftsBadge = `<img class="badge-img" src="assets/crest_shield.png" alt="">`;
 
-  function fixtureCard(f, played){
-    const swifts = `<div class="side"><div class="badge-slot">${swiftsBadge}</div><div><div class="team us">${f.team}</div><div class="meta">${fmtDate(f)}</div></div></div>`;
-    const opp = `<div class="side"><div class="badge-slot">${oppBadge(f.opp)}</div><div><div class="team">${f.opp}</div><div class="meta">${played ? 'Full Time' : (f.venue || (f.home?'Home':'Away'))}</div></div></div>`;
-    const left = f.home ? swifts : opp;
-    const right = f.home ? opp : swifts;
-    const centre = played && f.score ? f.score : (played ? 'FT' : 'vs');
-    const photo = played && f.photo ? `<img src="${f.photo}" alt="${f.team} vs ${f.opp} result" style="grid-column:1/-1; margin-top:10px; max-width:340px; width:100%; border:1px solid var(--line);" loading="lazy">` : '';
-    return `<div class="fixture-card">
-      ${left}
-      <div class="${played && f.score ? 'score' : 'score pending'}">${centre}</div>
-      ${right}
-      <div class="tag">${f.tag || f.group}</div>
-      ${photo}
-    </div>`;
+  // Events: {d:"14", m:"FEB", title:"...", desc:"...", img:"assets/events/name.jpg"}  (img optional)
+  const events = [
+  ];
+
+  // News, newest first: {date:"1 Jan 2027", title:"...", body:"...", img:"assets/photos/name.jpg"}  (img or video optional)
+  const news = [
+  ];
+
+  // Sponsors: same names and order as the Google Sheet "St James Swifts Sponsors".
+  const sponsors = [
+    {name:"Big G's Competitions", what:"Competitions website", logo:"assets/sponsors/big-gs-competitions.jpg"},
+    {name:"City Tours Belfast", what:"Belfast city tours", logo:"assets/sponsors/city-tours-belfast.jpg"},
+    {name:"The Rock Bar", what:"Bar, Falls Road", logo:"assets/sponsors/the-rock-bar.jpg"},
+    {name:"EPH Controls", what:"Heating controls", logo:"assets/sponsors/eph-controls.jpg"},
+    {name:"Theresa Dunlop", what:"Mortgage advisor", logo:"assets/sponsors/theresa-dunlop.jpg"},
+    {name:"Mercury Security & Facilities Management", what:"Security & facilities management", logo:"assets/sponsors/mercury-security.png"},
+    {name:"Specsavers Belfast Park Centre", what:"Opticians", logo:"assets/sponsors/specsavers.png"},
+    {name:"Park Centre", what:"Shopping centre", logo:"assets/sponsors/park-centre.jpg"},
+    {name:"Mal Removal", what:"Removals", logo:"assets/sponsors/mal-removal.jpg"},
+    {name:"Aldo's", what:"Chippy", logo:"assets/sponsors/aldos.jpg"},
+    {name:"Flowers aRe Us", what:"Belfast florist", logo:"assets/sponsors/flowers-are-us.png"},
+    {name:"GMB Union", what:"Trade union", logo:"assets/sponsors/gmb-union.jpg"},
+    {name:"Fosters Tyre Services", what:"Tyres", logo:"assets/sponsors/fosters-tyre-services.jpg"},
+    {name:"SMG Gas", what:"Gas & heating services", logo:"assets/sponsors/smg-gas.jpg"},
+    {name:"Topcoat Contracts", what:"Painting contractors", logo:"assets/sponsors/topcoat-contracts.jpg"},
+    {name:"SM Joinery", what:"Joinery", logo:"assets/sponsors/sm-joinery.jpg"},
+    {name:"Accident Assist NI", what:"Accident management", logo:"assets/sponsors/accident-assist-ni.jpg"},
+    {name:"AJ Cleaning Team", what:"Cleaning", logo:"assets/sponsors/aj-cleaning-team.jpg"},
+    {name:"Philmac", what:"Water fittings", logo:"assets/sponsors/philmac.jpg"},
+    {name:"McCool Mechanical & Renewables", what:"Mechanical & renewables", logo:"assets/sponsors/mccool.jpg"},
+    {name:"Biopax", what:"Sustainable packaging", logo:"assets/sponsors/biopax.jpg"},
+  ];
+
+  // ==================== PAGE ====================
+  const $ = id => document.getElementById(id);
+  const crest = 'assets/crest_shield.png';
+  const empty = (title, text) => `<div class="empty rv"><img src="${crest}" alt=""><h3>${title}</h3><p>${text}</p></div>`;
+
+  // menu
+  const setMenu = open => {
+    $('navLinks').classList.toggle('open', open);
+    $('nav').classList.toggle('menu-open', open);
+    $('burger').setAttribute('aria-expanded', open);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+  };
+  $('burger').addEventListener('click', () => setMenu(!$('navLinks').classList.contains('open')));
+  $('navLinks').addEventListener('click', e => { if(e.target.closest('a')) setMenu(false); });
+
+  // fixtures and results
+  const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const day = f => new Date(f.iso + "T00:00:00");
+  function kickOff(f){
+    // default: any 1st Team Saturday game without a set time kicks off 3pm. Other teams show no time
+    const time = f.time || (f.team === '1st Team' && day(f).getDay() === 6 ? "15:00" : "");
+    if(!time) return '';
+    const [h,m] = time.split(':').map(Number);
+    return `${((h+11)%12)+1}${m ? ':'+String(m).padStart(2,'0') : ''}${h>=12 ? 'pm' : 'am'}`;
   }
+  const dateText = f => `${DAYS[day(f).getDay()]} ${day(f).getDate()} ${MONTHS[day(f).getMonth()]}`;
+  const initials = name => name.split(' ').map(w => w[0]).slice(0,2).join('');
+  const isPast = f => new Date(f.iso + "T23:59:59") < new Date();
+  const upcoming = fixtures.filter(f => !isPast(f)).sort((a,b) => (a.iso + (a.time || '')) < (b.iso + (b.time || '')) ? -1 : 1);
 
-  // split upcoming vs played
-  const upcoming = fixtures.filter(f=>!isPast(f)).sort((a,b)=> a.iso<b.iso?-1:1);
-  const played = fixtures.filter(f=>isPast(f)).sort((a,b)=> a.iso>b.iso?-1:1);
-
-  // render upcoming: landing page shows only the next few, full list in overlay
-  const SHOW_ON_LANDING = 6;
-  const fixtureList = document.getElementById('fixtureList');
-  const groupOrder = ["Pre-Season","League"];
+  const row = f => `<div class="fx-row rv">
+      <div class="fx-date">${DAYS[day(f).getDay()]}<b>${day(f).getDate()}</b>${MONTHS[day(f).getMonth()]}</div>
+      <div class="fx-main"><h4>${f.home ? `${f.team} v ${f.opp}` : `${f.opp} v ${f.team}`}</h4>
+        <p>${[kickOff(f), f.venue || (f.home ? 'Home' : 'Away')].filter(Boolean).join(' · ')}</p></div>
+      <div class="fx-tag">${f.tag || f.group}</div>
+    </div>`;
 
   if(upcoming.length){
-    const next = upcoming.slice(0, SHOW_ON_LANDING);
-    const h = document.createElement('h3');
-    h.className = 'fixture-group-head';
-    h.textContent = 'Next Up';
-    fixtureList.appendChild(h);
-    next.forEach(f=> fixtureList.insertAdjacentHTML('beforeend', fixtureCard(f, false)));
-    if(upcoming.length > SHOW_ON_LANDING){
-      fixtureList.insertAdjacentHTML('beforeend',
-        `<button class="btn btn-outline" id="allFixturesBtn" style="margin-top:16px; cursor:pointer; background:none; width:100%;">View All Fixtures (${upcoming.length})</button>`);
-    }
-  } else {
-    fixtureList.innerHTML = '<div class="squad-empty">No upcoming fixtures right now.</div>';
+    const f = upcoming[0];
+    const us = `<div><div class="bdg"><img src="${crest}" alt=""></div><h3 class="hl" style="--accent:var(--gold)">${f.team}</h3></div>`;
+    const them = `<div><div class="bdg"><i>${initials(f.opp)}</i></div><h3>${f.opp}</h3></div>`;
+    $('fixtureList').innerHTML = `<div class="next rv"><div class="pill">Next match · ${f.tag || f.group}</div>
+      <div class="versus">${f.home ? us : them}<div class="v">V</div>${f.home ? them : us}</div>
+      <div class="when">${[dateText(f), kickOff(f)].filter(Boolean).join(' · ')}</div>
+      <div class="where">${f.venue || (f.home ? 'Home' : 'Away')}</div></div>
+      <div class="fx">${upcoming.slice(1).map(row).join('')}</div>`;
+  } else $('fixtureList').innerHTML = empty('No fixtures yet', 'Upcoming games will show here.');
+
+  // results: one button per team, youngest first. Last 5, then the rest of this season.
+  const resultTeams = ["2020s / 2021s","2019s","2018s","2017s","2015 Girls","2015s","2014 Development","2014 Colts","2014s","2013 Colts","2013s","2012s","2010s","2009s","Football for All","Ladies","Strollers","Reserves","1st Team"];
+  const now = new Date();
+  const seasonStart = `${now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear() - 1}-07-01`;
+  const season = results.filter(r => r.iso >= seasonStart).sort((a,b) => a.iso > b.iso ? -1 : 1);
+  function showResults(team){
+    const list = season.filter(r => r.team === team);
+    resultTeams.forEach((n,i) => $('rt'+i).setAttribute('aria-selected', n === team));
+    $('resultsList').setAttribute('aria-labelledby', 'rt' + resultTeams.indexOf(team));
+    const side = (r, us) => us ? `<h4 class="us">${r.team}</h4>` : `<h4>${r.opp}</h4>`;
+    $('resultsList').innerHTML = `<div class="r-head"><h3>${team}</h3>${leagueTables[team] ? `<button class="chip" type="button" data-table="${team}">League table</button>` : ''}</div>` + (list.length
+      ? `<div class="r-list">${list.map(r => `<article class="r-item"><div class="d"><span>${dateText(r)}</span><span>${r.comp || ''}</span></div>
+          <div class="r-line">${side(r, r.home)}<b>${r.score ? r.score.replace('-', ' - ') : 'v'}</b>${side(r, !r.home)}</div>${r.text ? `<p class="t">${r.text}</p>` : ''}</article>`).join('')}</div>
+        ${list.length > 5 ? `<div class="center"><button class="btn btn-ghost" type="button" id="allResults">Show all results (${list.length})</button></div>` : ''}`
+      : empty('No results yet', 'This season’s results will show here.'));
+    $('resultsList').querySelectorAll('.rv').forEach(x => x.classList.add('in-view'));
+    if($('allResults')) $('allResults').addEventListener('click', e => { document.querySelector('.r-list').classList.add('all'); e.target.parentElement.remove(); });
   }
+  $('resultTabs').innerHTML = resultTeams.map((n,i) => `<button type="button" role="tab" id="rt${i}" aria-controls="resultsList">${n}</button>`).join('');
+  $('resultTabs').addEventListener('click', e => { const b = e.target.closest('button'); if(b) showResults(b.textContent); });
+  showResults(season.length ? season[0].team : '1st Team');   // opens on whoever played most recently
 
-  function renderAllFixtures(container){
-    groupOrder.forEach(g=>{
-      const inGroup = upcoming.filter(f=>f.group===g);
-      if(!inGroup.length) return;
-      const h = document.createElement('h3');
-      h.className = 'fixture-group-head';
-      h.textContent = g;
-      container.appendChild(h);
-      inGroup.forEach(f=> container.insertAdjacentHTML('beforeend', fixtureCard(f, false)));
-    });
-  }
+  const tick = (upcoming.length ? upcoming.slice(0,12).map(f => `${f.home ? `${f.team} v ${f.opp}` : `${f.opp} v ${f.team}`} · ${dateText(f)}`) : ['Up the Swifts','Twenty teams','One club','Belfast']).map(t => `<span>${t}</span>`).join('');
+  $('tickerTrack').innerHTML = tick.repeat(4);
 
-  const allFixBtn = document.getElementById('allFixturesBtn');
-  if(allFixBtn){
-    allFixBtn.addEventListener('click', ()=>{
-      squadEyebrow.textContent = 'Season';
-      squadTitle.textContent = 'All Fixtures';
-      squadSub.textContent = 'Every upcoming game across the club';
-      squadBody.innerHTML = '';
-      renderAllFixtures(squadBody);
-      overlay.classList.add('open');
-      overlay.scrollTop = 0;
-      document.body.style.overflow = 'hidden';
-      location.hash = 'all-fixtures';
-    });
-    if(location.hash === '#all-fixtures') allFixBtn.click();
-  }
-
-  // render results
-  const resultsList = document.getElementById('resultsList');
-  if(played.length){
-    played.forEach(f=> resultsList.insertAdjacentHTML('beforeend', fixtureCard(f, true)));
-  } else {
-    resultsList.innerHTML = '<div class="squad-empty">No results yet — check back once the season kicks off.</div>';
-  }
-
-  // ticker: next few upcoming across the club
-  const tickSource = upcoming.slice(0, 12);
-  const tickerHtml = tickSource.map(f=>
-    `<span class="tick">${f.team} vs ${f.opp} <span class="res">${fmtDate(f)}</span></span>`
-  ).join('');
-  document.getElementById('tickerTrack').innerHTML = tickerHtml + tickerHtml;
-
-  // ---------- COMMITTEE ----------
-  // Add real names/roles here.
-  const committee = [
-    {role:"Chairperson", name:"TBC"},
-    {role:"Vice-Chair", name:"TBC"},
-    {role:"Club Secretary", name:"TBC"},
-    {role:"Treasurer", name:"TBC"},
-    {role:"Child Welfare Officer", name:"TBC"},
-    {role:"Registrar", name:"TBC"},
-  ];
-  const committeeGrid = document.getElementById('committeeGrid');
-  committee.forEach(m=>{
-    const initials = m.name === "TBC" ? "?" : m.name.split(' ').map(w=>w[0]).slice(0,2).join('');
-    const card = document.createElement('div');
-    card.className = 'coach-card';
-    card.innerHTML = `<div class="coach-avatar">${initials}</div><h4>${m.name}</h4><p>${m.role}</p>`;
-    committeeGrid.appendChild(card);
+  // teams
+  divisions.forEach((d,i) => {
+    const tab = document.createElement('button');
+    tab.type = 'button'; tab.id = 'tab'+i; tab.textContent = d.name;
+    tab.setAttribute('role','tab'); tab.setAttribute('aria-controls','div'+i); tab.setAttribute('aria-selected', i === 0);
+    tab.addEventListener('click', () => divisions.forEach((_,n) => {
+      $('tab'+n).setAttribute('aria-selected', n === i); $('div'+n).hidden = n !== i;
+    }));
+    $('teamTabs').appendChild(tab);
+    $('divisions').insertAdjacentHTML('beforeend', `<div class="team-grid" id="div${i}" role="tabpanel" aria-labelledby="tab${i}" ${i ? 'hidden' : ''}>${d.teams.map(t => `
+      <article class="team"><h3>${t.name}</h3><div class="lg">${t.league}</div>
+        <ul>${t.people.map(p => `<li>${p[0]}: <b>${p[1]}</b></li>`).join('')}</ul>
+        <div class="team-act">
+          ${t.name === 'Mini Swifts' ? '' : leagueTables[t.name] ? `<button class="chip" type="button" data-table="${t.name}">League table</button>` : leagueUrls[t.name] ? `<a class="chip" href="${leagueUrls[t.name]}" target="_blank" rel="noopener">League table</a>` : t.name === 'Ladies' ? '<span class="chip off">Season finished</span>' : '<span class="chip off">Table soon</span>'}
+          <button class="chip alt" type="button" data-team="${t.name}">Photos</button>
+        </div></article>`).join('')}</div>`);
   });
 
-  // ---------- EVENTS ----------
-  const events = [
-    {d:"31", m:"OCT", title:"Halloween Party", desc:"🎃👻 HALLOWEEN PARTY! 👻🎃<br><br>Get ready for a massive night at The Rock Bar, hosted by our fantastic sponsor! 🖤💛 Tickets will be available at home games, or if you can't make it to a game, contact the page to get your tickets.<br><br>🏆 Fancy dress prizes • Games • 🎟️ Ballots • 🍻 Great craic<br><br>It's shaping up to be a brilliant night — get your costumes ready and don't miss out! 🎃🖤💛", img:"assets/events/halloween-party-2026.jpg"},
-  ];
-  const eventList = document.getElementById('eventList');
-  events.forEach(e=>{
-    const row = document.createElement('div');
-    row.className = 'event-row';
-    row.innerHTML = `
-      <div class="event-date"><div class="d">${e.d}</div><div class="m">${e.m}</div></div>
-      <div class="event-body"><h4>${e.title}</h4><p>${e.desc}</p>${e.img ? `<img src="${e.img}" alt="${e.title}" style="margin-top:14px; max-width:340px; width:100%; border:1px solid var(--line);" loading="lazy">` : ''}</div>
-    `;
-    eventList.appendChild(row);
-  });
+  // coaches (each person once, with all their teams)
+  const coachMap = {};
+  divisions.forEach(d => d.teams.forEach(t => t.people.forEach(([role,name]) => {
+    if(name !== 'TBC') (coachMap[name] = coachMap[name] || new Set()).add(`${role}, ${t.name}`);
+  })));
+  const coaches = Object.entries(coachMap).sort((a,b) => a[0].localeCompare(b[0]));
+  $('coachGrid').innerHTML = coaches.map(([name,roles]) => `<div class="coach"><i>${initials(name)}</i><div><h3>${name}</h3><p>${[...roles].join(' · ')}</p></div></div>`).join('');
+  $('allCoaches').textContent = `Show all ${coaches.length} coaches`;
+  $('allCoaches').addEventListener('click', e => { $('coachGrid').classList.add('all'); e.target.parentElement.remove(); });
 
-  // ---------- NEWS ----------
-  // Newest first. img is optional — e.g. "assets/photos/news-1.jpg"
-  const news = [
-    {date:"5 Jul 2026", title:"Mini Swifts are BACK 🟡⚫", body:"First week was unreal — 20+ mini Swifts through the door! 2nd class now opening, spots filling fast.", video:"assets/photos/mini-swifts-week1.mp4", poster:"assets/photos/mini-swifts-week1-poster.jpg"},
-    {date:"3 Jul 2026", title:"1st Team National Conference League Fixtures Announced", body:"The 2026-27 NCL fixture list is out! Hoping you all get behind the lads 💛🖤", img:"assets/photos/news-ncl-fixtures.jpeg"},
-  ];
-  const newsList = document.getElementById('newsList');
-  if(news.length){
-    news.forEach(n=>{
-      const item = document.createElement('div');
-      item.className = 'news-item';
-      item.innerHTML = `
-        <div class="news-date">${n.date}</div>
-        <h4>${n.title}</h4>
-        <p>${n.body}</p>
-        ${n.img ? `<img src="${n.img}" alt="${n.title}" loading="lazy">` : ''}
-        ${n.video ? `<video controls playsinline preload="none" ${n.poster ? `poster="${n.poster}"` : ''}><source src="${n.video}" type="video/mp4"></video>` : ''}
-      `;
-      newsList.appendChild(item);
-    });
-  } else {
-    newsList.innerHTML = '<div class="squad-empty">No news posted yet — check back soon.</div>';
-  }
+  // sponsors
+  $('sponsorGrid').innerHTML = sponsors.map(s => `<div class="sp"><div><img src="${s.logo}" alt="${s.name} logo" loading="lazy"></div><h3>${s.name}</h3><p>${s.what}</p></div>`).join('');
 
-  // ---------- SPONSORS ----------
-  // Edit freely: {name, note (optional team/kit sponsored), url (optional)}
-  const sponsors = [
-    {name:"Big G's Competitions", note:"Club", logo:"assets/sponsors/sponsor-big-gs-competitions.png", card:"dark"},
-    {name:"City Tours Belfast", note:"Club · 1st Team", logo:"assets/sponsors/sponsor-city-tours-belfast.png", card:"light"},
-    {name:"Theresa Dunlop Properties", note:"Club", logo:"assets/sponsors/sponsor-theresa-dunlop.png", card:"light"},
-    {name:"Flowers aRe Us", note:"Strollers", logo:"assets/sponsors/sponsor-flowers-are-us.png", card:"light"},
-    {name:"Aldo's", note:"Football for All", logo:"assets/sponsors/sponsor-aldos.png", card:"light"},
-    {name:"Mal Removals", note:"2009s", logo:"assets/sponsors/sponsor-mal-removals.png", card:"light"},
-    {name:"GMB Union", note:"2010s", logo:"assets/sponsors/sponsor-gmb-union.png", card:"light"},
-    {name:"Specsavers Belfast Park Centre", note:"Ladies", logo:"assets/sponsors/sponsor-specsavers.png", card:"light"},
-    {name:"Emerald Asphalt Roofing Co", note:"Ladies", logo:"assets/sponsors/sponsor-emerald-roofing.png", card:"dark"},
-    {name:"4 Accident Management", note:"2012s", logo:"assets/sponsors/sponsor-4-accident-management.png", card:"light"},
-    {name:"Hackett Family", note:"2012s", logo:null},
-    {name:"Specsavers — Park Centre", note:"2013s & 2013 Colts", logo:"assets/sponsors/sponsor-specsavers.png", card:"light"},
-    {name:"Park Centre", note:"2014s, 2014 Colts & 2014 Development", logo:"assets/sponsors/sponsor-park-centre.png", card:"light"},
-    {name:"Fosters Tyre Services", note:"2015s", logo:"assets/sponsors/sponsor-fosters-tyres.png", card:"light"},
-    {name:"Mallon Brothers Funeral Directors", note:"2015 Girls", logo:"assets/sponsors/sponsor-mallon-brothers.png", card:"light"},
-    {name:"Thrive Belfast", note:"2017s", logo:"assets/sponsors/sponsor-thrive.png", card:"dark"},
-    {name:"The Little Bistro", note:"2018s", logo:"assets/sponsors/sponsor-the-little-bistro.png", card:"light"},
-    {name:"SMG Gas", note:"2019s", logo:"assets/sponsors/sponsor-smg-gas.png", card:"dark"},
-    {name:"SM Joinery", note:"2020s / 2021s", logo:"assets/sponsors/sponsor-sm-joinery.png", card:"light"},
-  ];
-  const sponsorGrid = document.getElementById('sponsorGrid');
-  sponsors.forEach(s=>{
-    const card = document.createElement('div');
-    card.className = 'team-card sponsor-card';
-    card.innerHTML = `
-      ${s.logo ? `<div class="sponsor-logo-wrap ${s.card==='dark'?'dark':'light'}"><img src="${s.logo}" alt="${s.name}"></div>` : ''}
-      <h4>${s.name}</h4>${s.note ? `<span class="league">${s.note}</span>` : ''}`;
-    sponsorGrid.appendChild(card);
-  });
+  // events and news
+  const media = x => (x.img ? `<img src="${x.img}" alt="${x.title}" loading="lazy">` : '') + (x.video ? `<video controls playsinline preload="none" ${x.poster ? `poster="${x.poster}"` : ''} src="${x.video}"></video>` : '');
+  const cards = list => `<div class="cards">${list.join('')}</div>`;
+  $('eventList').innerHTML = events.length
+    ? cards(events.map(e => `<article class="card rv"><div class="d">${e.d} ${e.m}</div><h3>${e.title}</h3><p>${e.desc}</p>${media(e)}</article>`))
+    : empty('No events yet', 'Dates for the diary will show here.');
+  $('newsList').innerHTML = news.length
+    ? cards(news.map(n => `<article class="card rv"><div class="d">${n.date}</div><h3>${n.title}</h3><p>${n.body}</p>${media(n)}</article>`))
+    : empty('No news yet', 'Club updates will show here.');
 
-  // ---------- BONUS BALL ----------
-  const FN_BASE = '/.netlify/functions';
-  const bbGrid = document.getElementById('bbGrid');
-  const bbOverlay = document.getElementById('bbOverlay');
-  let bbSelected = null;
-  let bbTarget = null; // { monthName, year, saturdays, pricePence }
+  // numbers under the main heading, counted from the lists above
+  const teamMeta = {};
+  divisions.forEach(d => d.teams.forEach(t => teamMeta[t.name] = t));
+  $('stats').innerHTML = [[Object.keys(teamMeta).length,'Teams'],[coaches.length,'Coaches'],[sponsors.length,'Sponsors'],[1,'Club']].map(([n,l]) => `<div class="hs"><b>${n}</b><span>${l}</span></div>`).join('');
 
-  function bbButtonLabel(){
-    if(!bbTarget) return 'Pay now';
-    return `Pay £${(bbTarget.pricePence/100).toFixed(2)} — ${bbTarget.saturdays} Saturdays in ${bbTarget.monthName}`;
-  }
-
-  async function loadBonusNumbers(){
-    try {
-      const res = await fetch(`${FN_BASE}/numbers-status`);
-      const { numbers, target } = await res.json();
-      bbTarget = target;
-
-      const head = document.querySelector('.bb-head p');
-      if(head && bbTarget){
-        head.textContent = `Pick your number — £${(bbTarget.pricePence/100).toFixed(2)} covers all ${bbTarget.saturdays} Saturdays in ${bbTarget.monthName} ${bbTarget.year}. Winner each week is whatever number matches that Saturday's Irish Lottery bonus ball.`;
-      }
-
-      bbGrid.innerHTML = numbers.map(n => {
-        const cls = n.status === 'free' ? '' : ` ${n.status}`;
-        return `<div class="bb-num${cls}" data-num="${n.number}" data-status="${n.status}">${n.number}</div>`;
-      }).join('');
-      bbGrid.querySelectorAll('.bb-num').forEach(el=>{
-        el.addEventListener('click', ()=>{
-          if(el.dataset.status !== 'free') return;
-          openBonusForm(el.dataset.num);
-        });
-      });
-    } catch {
-      bbGrid.innerHTML = '<div class="squad-empty">Could not load numbers — refresh to try again.</div>';
+  // photos and squad pop-up
+  let opener = null;
+  function openTeam(name, mode){
+    const pics = teamPhotos[name] || [], players = squads[name] || [];
+    $('ovTitle').textContent = name;
+    $('ovSub').textContent = teamMeta[name].league;
+    if(mode === 'photos'){
+      const vids = pics.filter(s => s.endsWith('.mp4')), imgs = pics.filter(s => !s.endsWith('.mp4'));
+      $('ovBody').innerHTML = pics.length
+        ? vids.map(s => `<video controls playsinline preload="none" poster="${s.replace('.mp4','-poster.jpeg')}" src="${s}"></video>`).join('') + `<div class="gallery">${imgs.map(s => `<img src="${s}" alt="${name} photo" loading="lazy">`).join('')}</div>`
+        : empty('Photos coming soon', '');
+    } else if(mode === 'table'){
+      const lt = leagueTables[name];
+      $('ovBody').innerHTML = `<table class="lt"><thead><tr><th></th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr></thead><tbody>${lt.rows.map((r,i) => `<tr class="${r[0] === lt.us ? 'us' : ''}"><td>${i+1}</td>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="lt-note">Table as of ${lt.date}</p>`;
+    } else {
+      const groups = [...new Set(players.map(p => p.pos || 'Player'))];
+      $('ovBody').innerHTML = players.length
+        ? groups.map(g => `<h3>${g}s</h3><ul class="plist">${players.filter(p => (p.pos || 'Player') === g).map(p => `<li>${p.name}</li>`).join('')}</ul>`).join('')
+        : empty('Squad list coming soon', '');
     }
+    $('ovBody').querySelectorAll('.rv').forEach(x => x.classList.add('in-view'));
+    $('overlay').classList.add('open'); $('overlay').scrollTop = 0;
+    document.documentElement.style.overflow = 'hidden';
+    $('ovClose').focus();
   }
-
-  function openBonusForm(num){
-    bbSelected = num;
-    document.getElementById('bbSelectedNum').textContent = num;
-    document.getElementById('bbName').value = '';
-    document.getElementById('bbEmail').value = '';
-    document.getElementById('bbPhone').value = '';
-    document.getElementById('bbError').classList.add('hidden');
-    document.getElementById('bbSubmit').textContent = bbButtonLabel();
-    bbOverlay.classList.add('open');
+  function closeTeam(){
+    if(!$('overlay').classList.contains('open')) return;
+    $('overlay').classList.remove('open'); $('ovBody').innerHTML = ''; document.documentElement.style.overflow = '';
+    if(opener) opener.focus({preventScroll:true});
   }
-  document.getElementById('bbClose').addEventListener('click', ()=> bbOverlay.classList.remove('open'));
-  bbOverlay.addEventListener('click', (e)=>{ if(e.target === bbOverlay) bbOverlay.classList.remove('open'); });
+  $('divisions').addEventListener('click', e => { const b = e.target.closest('[data-team]'); if(b){ opener = b; openTeam(b.dataset.team, 'photos'); } });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-table]'); if(b){ opener = b; openTeam(b.dataset.table, 'table'); } });
+  $('ovClose').addEventListener('click', closeTeam);
+  document.addEventListener('keydown', e => { if(e.key === 'Escape'){ closeTeam(); setMenu(false); } });
 
-  document.getElementById('bbSubmit').addEventListener('click', async ()=>{
-    const name = document.getElementById('bbName').value.trim();
-    const email = document.getElementById('bbEmail').value.trim();
-    const phone = document.getElementById('bbPhone').value.trim();
-    const errEl = document.getElementById('bbError');
-    errEl.classList.add('hidden');
+  // links people may already have saved, e.g. #photos-2012s
+  const deep = location.hash.match(/^#(squad|photos)-(.+)/);
+  if(deep && teamMeta[decodeURIComponent(deep[2])]) openTeam(decodeURIComponent(deep[2]), deep[1]);
+  else if(location.hash.length > 1 && $(location.hash.slice(1))) $(location.hash.slice(1)).scrollIntoView({behavior:'instant'});
 
-    if(!name || !email){
-      errEl.textContent = 'Name and email are required.';
-      errEl.classList.remove('hidden');
-      return;
-    }
-
-    const btn = document.getElementById('bbSubmit');
-    btn.disabled = true; btn.textContent = 'Starting checkout…';
-
-    try {
-      const res = await fetch(`${FN_BASE}/create-checkout`, {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({ number: bbSelected, name, email, phone })
-      });
-      const data = await res.json();
-      if(!res.ok){
-        errEl.textContent = data.error || 'Could not start checkout.';
-        errEl.classList.remove('hidden');
-        btn.disabled = false; btn.textContent = bbButtonLabel();
-        loadBonusNumbers(); // refresh in case someone else took it
-        return;
-      }
-      window.location.href = data.url; // off to Stripe Checkout
-    } catch {
-      errEl.textContent = 'Could not reach the server — try again.';
-      errEl.classList.remove('hidden');
-      btn.disabled = false; btn.textContent = bbButtonLabel();
-    }
-  });
-
-  loadBonusNumbers();
-
-  // ---------- INITIAL ROUTE ----------
-  // Run last, once every section's content above has been built.
-  showRoute(location.hash);
+  // fade sections in as they're reached
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver(es => es.forEach(x => { if(x.isIntersecting){ x.target.classList.add('in-view'); io.unobserve(x.target); } }), {rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.rv').forEach(x => io.observe(x));
+  } else document.querySelectorAll('.rv').forEach(x => x.classList.add('in-view'));
 </script>
-
 </body>
 </html>
