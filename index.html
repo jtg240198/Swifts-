@@ -514,12 +514,12 @@ const leagueUrls = {
     {team:"1st Team", opp:"Banbridge", iso:"2026-12-19", venue:"Donegal Celtic Park", home:true, group:"League", tag:"NCL"},
     {team:"1st Team", opp:"Oxford Sun", iso:"2026-12-26", home:false, group:"League", tag:"NCL"},
     {team:"1st Team", opp:"Dollingstown", iso:"2027-01-02", time:"14:00", venue:"Donegal Celtic Park", home:true, group:"League", tag:"NCL"},
-    {team:"1st Team", opp:"Rosario", iso:"2027-01-09", venue:"Donegal Celtic Park", home:true, group:"League", tag:"NCL"},
-    {team:"1st Team", opp:"Dergview", iso:"2027-01-16", venue:"Donegal Celtic Park", home:true, group:"League", tag:"NCL"},
-    {team:"1st Team", opp:"Rosario", iso:"2027-01-23", home:false, group:"League", tag:"NCL"},
-    {team:"1st Team", opp:"Portstewart", iso:"2027-01-30", venue:"Donegal Celtic Park", home:true, group:"League", tag:"NCL"},
-    {team:"1st Team", opp:"Distillery", iso:"2027-02-06", home:false, group:"League", tag:"NCL"},
-    {team:"1st Team", opp:"Knockbreda", iso:"2027-02-20", venue:"Donegal Celtic Park", home:true, group:"League", tag:"NCL"},
+    {team:"1st Team", opp:"Rosario", iso:"2027-01-09", time:"14:00", venue:"Donegal Celtic Park", home:true, group:"League", tag:"NCL"},
+    {team:"1st Team", opp:"Dergview", iso:"2027-01-16", time:"14:00", venue:"Donegal Celtic Park", home:true, group:"League", tag:"NCL"},
+    {team:"1st Team", opp:"Rosario", iso:"2027-01-23", time:"14:00", home:false, group:"League", tag:"NCL"},
+    {team:"1st Team", opp:"Portstewart", iso:"2027-01-30", time:"14:00", venue:"Donegal Celtic Park", home:true, group:"League", tag:"NCL"},
+    {team:"1st Team", opp:"Distillery", iso:"2027-02-06", time:"14:00", home:false, group:"League", tag:"NCL"},
+    {team:"1st Team", opp:"Knockbreda", iso:"2027-02-20", time:"14:00", venue:"Donegal Celtic Park", home:true, group:"League", tag:"NCL"},
     // Ladies — NIWFA Championship 2026
     {team:"Ladies", opp:"Sion Swifts Ladies", iso:"2026-07-10", time:"19:45", venue:"Whiterock Leisure Centre", home:true, group:"League", tag:"NIWFA"},
     {team:"Ladies", opp:"Ballyclare Comrades Ladies", iso:"2026-07-22", time:"19:45", venue:"Whiterock Leisure Centre", home:true, group:"League", tag:"NIWFA"},
@@ -691,8 +691,8 @@ const leagueUrls = {
   const DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
   const day = f => new Date(f.iso + "T00:00:00");
   function kickOff(f){
-    // default: any 1st Team Saturday game without a set time kicks off 3pm. Other teams show no time
-    const time = f.time || (f.team === '1st Team' && day(f).getDay() === 6 ? "15:00" : "");
+    // no time given means no time shown: never assume a kick-off
+    const time = f.time || "";
     if(!time) return '';
     const [h,m] = time.split(':').map(Number);
     return `${((h+11)%12)+1}${m ? ':'+String(m).padStart(2,'0') : ''}${h>=12 ? 'pm' : 'am'}`;
